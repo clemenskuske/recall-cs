@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-20-para-np-hard-slice",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prerequisites": [
+    "complexity-classes-11-xp-definition",
+    "complexity-classes-03-np-definition"
+  ],
+  "prompt": "Let $G$ be a finite simple undirected graph given by its adjacency matrix, and let $k$ be a positive integer. The problem asks whether $G$ can be colored with at most $k$ colors so adjacent vertices have different colors. Why would an $\\mathrm{XP}$ algorithm parameterized by $k$ imply $\\mathrm{P}=\\mathrm{NP}$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "At $k=3$, the $\\mathrm{XP}$ bound is polynomial in input length and the restricted problem is $\\mathrm{NP}$-complete.",
+      "correct": true,
+      "explanation": "Fixing the parameter makes both the multiplicative factor and the exponent constants. An $\\mathrm{NP}$-hard fixed slice makes the parameterized problem para-NP-hard. An $\\mathrm{XP}$ algorithm would solve that slice in polynomial time."
+    },
+    {
+      "id": "varying-slices",
+      "text": "An $\\mathrm{XP}$ bound is polynomial in the entire input length with one constant degree for all values of $k$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The exponent of an $\\mathrm{XP}$ bound is allowed to grow with $k$. Fixing $k$ makes it constant."
+    },
+    {
+      "id": "two-colors-hard",
+      "text": "At $k=2$, the restricted problem is $\\mathrm{NP}$-complete, and an $\\mathrm{XP}$ algorithm would solve it in polynomial time.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Two-colorability is polynomial-time decidable by testing bipartiteness. Hardness for two colors would already imply the equality you are trying to derive."
+    },
+    {
+      "id": "constant-graph",
+      "text": "At $k=3$, the graph has at most three vertices, so it can be solved in constant time.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Three colors can be reused on arbitrarily large graphs. The number of vertices is unbounded on this slice."
+    },
+    {
+      "id": "enumerate-assignments",
+      "text": "With $k$ fixed, enumerating all color assignments takes time polynomial in the graph size.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "For $k=3$, a graph with $m$ vertices has $3^m$ assignments of colors to vertices. Fixing the base leaves exponential growth in $m$."
+    },
+    {
+      "id": "certificate-lower-bound",
+      "text": "A proposed coloring can be checked in polynomial time, which already proves hardness of each fixed-$k$ slice.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Checking a coloring gives an $\\mathrm{NP}$ upper bound. Hardness requires a reduction, and the three-color slice has one."
+    },
+    {
+      "id": "constant-k-output",
+      "text": "The parameter $k$ must equal the smallest possible number of colors, so $k=3$ limits the input graphs to already verified yes-instances.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "$k$ is an input budget. For example, a complete graph on four vertices gives a no-instance with budget $3$."
+    },
+    {
+      "id": "hardness-of-union",
+      "text": "Classical $\\mathrm{NP}$-completeness of the unrestricted problem makes any $\\mathrm{XP}$ bound sufficient to decide it in classical polynomial time.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Classical hardness alone leaves open a polynomial bound for each fixed parameter. CLIQUE parameterized by the requested clique size has exactly this behavior."
+    },
+    {
+      "id": "forward-reduction",
+      "text": "Reducing the unrestricted problem to SAT transfers the $\\mathrm{XP}$ algorithm for Coloring to SAT.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "To transfer an algorithm for Coloring to SAT, reduce in the other direction. The fixed three-color problem is already $\\mathrm{NP}$-hard under those reductions."
+    },
+    {
+      "id": "minimize-parameter",
+      "text": "An $\\mathrm{XP}$ bound implies that every graph can be tested using the exponent for $k=3$, even when the input budget is larger.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The exponent at $k=3$ applies only to the three-color slice. That slice alone suffices because it is $\\mathrm{NP}$-complete."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Yuh-Dauh Lyuu, Computational Complexity: 3-coloring and the relationship between NP and coNP",
+      "url": "https://www.csie.ntu.edu.tw/~lyuu/complexity/2006/20061101.pdf"
+    },
+    {
+      "title": "Cygan et al., Parameterized Algorithms, Chapter 1: Vertex coloring",
+      "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+    }
+  ]
+}

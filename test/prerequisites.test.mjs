@@ -93,7 +93,7 @@ test('content compilation enforces prerequisite validation before publishing',as
 test('the published curriculum has independent entry points and every question can eventually unlock',()=>{
  const s=freshState();s.settings.selectedTopics=actual.topics.map(t=>t.id);
  const initial=actual.questions.filter(q=>questionUnlocked(q,actual,s));
- assert.equal(initial.length,20);assert.equal(actual.questions.length-initial.length,52);
+ assert.equal(initial.length,25);assert.equal(actual.questions.length-initial.length,68);
  for(const topic of actual.topics)assert.ok(initial.some(q=>q.topic===topic.id),'each topic needs entry questions');
  const completed=new Set();
  while(completed.size<actual.questions.length){
@@ -104,5 +104,5 @@ test('the published curriculum has independent entry points and every question c
    answer(q,s);answer(q,s);completed.add(q.id);
   }
  }
- assert.equal(completed.size,72);
+ assert.equal(completed.size,93);
 });

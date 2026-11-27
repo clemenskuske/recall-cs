@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-13-uniform-slices",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $H$ be an undecidable set of nonnegative integers. For binary strings $x$ and nonnegative integers $k$, define $(x,k)\\in L$ exactly when $k\\in H$. Use uniform $\\mathrm{XP}$, which requires one deterministic decider with a computable slice-wise polynomial bound. Which statement about $L$ is true?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "Each fixed-$k$ slice is in $\\mathrm{P}$, but $L$ is outside uniform $\\mathrm{XP}$.",
+      "correct": true,
+      "explanation": "Each slice consists of all binary strings or none of them, so it has a constant-time decider. Running a uniform decider on the empty string paired with $k$ would decide membership in $H$."
+    },
+    {
+      "id": "ignoring-x",
+      "text": "$L$ is in uniform $\\mathrm{XP}$ because a decider can ignore $x$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Ignoring the string leaves the undecidable task of determining from the input $k$ whether $k\\in H$."
+    },
+    {
+      "id": "undecidable-slice",
+      "text": "Some fixed-$k$ slice is undecidable because $H$ is undecidable.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "After fixing $k$, the slice has a constant answer. Undecidability concerns choosing the answer as $k$ varies."
+    },
+    {
+      "id": "empty-input",
+      "text": "Restricting $x$ to the empty string makes the remaining problem decidable.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "For that fixed string, varying $k$ still asks exactly whether $k\\in H$."
+    },
+    {
+      "id": "finite-machine-set",
+      "text": "Two possible slice deciders suffice to make $L$ uniform: accept and reject.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A uniform algorithm must also compute which decider to use. That selection would decide $H$."
+    },
+    {
+      "id": "higher-degree",
+      "text": "Allowing the degree of the bound to grow with $k$ makes $L$ decidable in uniform $\\mathrm{XP}$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Changing a time bound does not supply a decider. No terminating algorithm determines membership in $L$ across all parameter values."
+    },
+    {
+      "id": "only-yes-slices",
+      "text": "The slices with $k\\in H$ are in $\\mathrm{P}$. Those with $k\\notin H$ are undecidable.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A slice with $k\\notin H$ is empty, which a machine can decide by always rejecting."
+    },
+    {
+      "id": "uniform-from-same-runtime",
+      "text": "The slice deciders have a common constant time bound, so their existence proves $L\\in\\mathrm{FPT}$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The same running-time bound does not give a procedure for selecting the correct machine. FPT requires one decider for arbitrary $k$."
+    },
+    {
+      "id": "uniform-complement",
+      "text": "The complement of $L$ is in uniform $\\mathrm{XP}$ because rejecting always works on the empty slices of $L$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The empty slices of $L$ are full in its complement. More generally, flipping a uniform decider for the complement would decide $L$."
+    },
+    {
+      "id": "advice-computable",
+      "text": "A single computable advice bit for each $k$ gives a uniform constant-answer decider for $L$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Such a bit could encode whether $k\\in H$, but producing that bit from $k$ is exactly the undecidable task."
+    }
+  ],
+  "sources": [
+    {
+      "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+      "url": "https://www.mdpi.com/1999-4893/12/9/188"
+    },
+    {
+      "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+      "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-11-xp-definition"
+  ]
+}

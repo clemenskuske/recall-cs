@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-06-conp-name",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L\\subseteq\\{0,1\\}^*$. For a polynomial $p$ with nonnegative integer values on input lengths and a deterministic polynomial-time predicate $V(x,w)$, every binary input $x$ satisfies $x\\in L$ iff $V(x,w)=1$ for every binary string $w$ of length $p(|x|)$. Which class has this universal verifier definition?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$\\mathsf{coNP}$",
+      "correct": true,
+      "explanation": "Negating membership gives one short $w$ with $V(x,w)=0$. This is an $\\mathsf{NP}$ certificate for the complement."
+    },
+    {
+      "id": "np",
+      "text": "$\\mathsf{NP}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The $\\mathsf{NP}$ definition requires at least one accepting certificate for a member. The universal rule requires every candidate to pass."
+    },
+    {
+      "id": "p",
+      "text": "$\\mathsf{P}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "$\\mathsf{P}$ requires polynomial-time decision from $x$ alone. The verification bound applies to each candidate and there can be exponentially many."
+    },
+    {
+      "id": "pspace",
+      "text": "$\\mathsf{PSPACE}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "$\\mathsf{PSPACE}$ is defined by a polynomial work-space bound for decision. Testing the universal condition fits that bound by reusing storage across candidates."
+    },
+    {
+      "id": "conexp",
+      "text": "$\\mathsf{coNEXP}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The complement class of $\\mathsf{NEXP}$ allows certificates of exponential length for nonmembers. Here the length is polynomial."
+    },
+    {
+      "id": "conp-complete",
+      "text": "$\\mathsf{coNP}$-complete languages",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Completeness also requires every $\\mathsf{coNP}$ language to reduce to the language under the specified reduction notion, usually polynomial-time many-one."
+    },
+    {
+      "id": "rp",
+      "text": "$\\mathsf{RP}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "$\\mathsf{RP}$ allows no false positives. Checking a random candidate could accept a nonmember with a lone rejecting candidate."
+    },
+    {
+      "id": "corp",
+      "text": "$\\mathsf{coRP}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$\\mathsf{coRP}$ has a bounded probability of false positives and no false negatives. The universal verifier allows a single rejecting witness among exponentially many for a nonmember."
+    },
+    {
+      "id": "np-and-conp",
+      "text": "$\\mathsf{NP}\\cap\\mathsf{coNP}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The intersection calls for existential certificates for members and for nonmembers. The universal rule supplies the latter by negation."
+    },
+    {
+      "id": "pi2p",
+      "text": "$\\mathsf{\\Pi}_2^{\\mathsf{P}}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "This level of the polynomial hierarchy defines membership using a universal block followed by an existential block. This rule specifies only the universal block."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arora and Barak — Computational Complexity: the universal verifier definition of coNP",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=72"
+    },
+    {
+      "title": "Arora and Barak — Computational Complexity: quantifier definitions in the polynomial hierarchy",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=108"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-05-conp-definition"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-11-xp-definition",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L$ be a parameterized decision problem with instances $(x,k)$, where $x$ is a binary string, $k$ is a nonnegative integer, and $n$ is the total encoded length, taken to be at least $2$. In each choice you may choose computable functions $f,g$ from nonnegative to positive integers and a positive integer constant $c$ as needed. Which condition defines membership in uniform $\\mathrm{XP}$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "One deterministic decider runs in at most $f(k)n^{g(k)}$ steps on every instance.",
+      "correct": true,
+      "explanation": "Fixing $k$ makes both the multiplier and the degree constants, so the resulting time bound is polynomial. The single decider and computable bounds apply across all slices."
+    },
+    {
+      "id": "parameter-only",
+      "text": "One deterministic decider runs in at most $f(k)$ steps on every instance.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "XP allows work that grows polynomially with the input length within each slice. A bound by $f(k)$ alone forbids that growth."
+    },
+    {
+      "id": "parameter-base",
+      "text": "One deterministic decider runs in at most $(k+2)^n$ steps on every instance.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "When $k$ is fixed, this bound remains exponential in $n$. An XP bound is polynomial in $n$ for each fixed $k$."
+    },
+    {
+      "id": "unrestricted-length",
+      "text": "One deterministic decider runs in at most $f(n)(k+1)^c$ steps on every instance.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The arbitrary computable factor is attached to input length. In XP it is the parameter $k$ that controls the allowed multiplier and polynomial degree."
+    },
+    {
+      "id": "fpt-bound",
+      "text": "One deterministic decider runs in at most $f(k)n^c$ steps on every instance.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This is the FPT definition. It gives XP membership, but is stronger than the XP requirement because the degree must be fixed across slices."
+    },
+    {
+      "id": "forced-linear-exponent",
+      "text": "One deterministic decider runs in at most $f(k)n^{k+c}$ steps on every instance.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This is a sufficient XP bound. XP allows any computable dependence of the degree on $k$, with no required ceiling of $k+c$."
+    },
+    {
+      "id": "slice-space",
+      "text": "One deterministic decider uses at most $f(k)n^{g(k)}$ work-tape cells on every instance.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This limits space usage on each slice. It leaves open how many steps the machine takes, which XP bounds."
+    },
+    {
+      "id": "individual-deciders",
+      "text": "For each fixed $k$, some deterministic machine decides that slice in polynomial time.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "That is the pointwise condition. The machines need not be obtainable from $k$ by any effective procedure, so the condition gives no uniform decider."
+    },
+    {
+      "id": "parameter-preprocessing",
+      "text": "One deterministic decider runs in at most $f(k)+n^c$ steps on every instance.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Since $n\\ge2$, this sum is bounded by $(f(k)+1)n^c$. It imposes a fixed degree, whereas XP allows the degree to vary with $k$."
+    },
+    {
+      "id": "eventual-polynomial",
+      "text": "One deterministic decider runs in at most $f(k)n^c$ steps whenever $n\\ge g(k)$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "This imposes a common degree for all sufficiently large input lengths on each slice. XP permits the degree itself to grow with the parameter."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+      "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+    },
+    {
+      "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+      "url": "https://www.mdpi.com/1999-4893/12/9/188"
+    }
+  ]
+}

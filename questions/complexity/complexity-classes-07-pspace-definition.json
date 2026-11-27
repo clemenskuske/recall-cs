@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-07-pspace-definition",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L\\subseteq\\{0,1\\}^*$ be a decision language. A Turing machine has an endmarked read-only input tape and read/write work tapes. Let $n$ denote the input length. Which worst-case resource bound is used in the standard deterministic definition of $L\\in\\mathsf{PSPACE}$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "The decider uses at most polynomially many work-tape cells in $n$.",
+      "correct": true,
+      "explanation": "A polynomial work-space bound limits the cells used. The decider can reuse them across its computation."
+    },
+    {
+      "id": "deterministic-time",
+      "text": "The decider takes at most polynomially many steps in $n$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This is the time bound for $\\mathsf{P}$. A polynomial work-space bound can allow exponentially many steps."
+    },
+    {
+      "id": "exponential-workspace",
+      "text": "The decider uses at most $2^{n^{O(1)}}$ work-tape cells.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This is the work-space bound for $\\mathsf{EXPSPACE}$, which allows more than polynomial work space."
+    },
+    {
+      "id": "input-space",
+      "text": "The decider reads at most polynomially many distinct input-tape cells in $n$, with no bound on work space.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The input already occupies $n$ cells. Bounding the read-only input region gives no bound on writable storage."
+    },
+    {
+      "id": "quasilogarithmic-space",
+      "text": "The decider uses at most $O((\\log(n+2))^2)$ work-tape cells.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The space hierarchy theorem separates this polylogarithmic bound from polynomial work space."
+    },
+    {
+      "id": "nondeterministic-time",
+      "text": "A nondeterministic decider takes at most polynomially many steps per branch in $n$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This is the time bound for $\\mathsf{NP}$. The deterministic definition of $\\mathsf{PSPACE}$ bounds work space."
+    },
+    {
+      "id": "exponential-time",
+      "text": "The decider takes at most $2^{n^{O(1)}}$ steps.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This defines $\\mathsf{EXP}$. The configuration bound gives exponential time for polynomial-space deciders, but the definition measures work-tape cells."
+    },
+    {
+      "id": "configuration-count",
+      "text": "The decider visits at most polynomially many distinct complete machine configurations on each input.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A halting deterministic run cannot repeat a complete configuration. This count therefore bounds time as well as work space."
+    },
+    {
+      "id": "length-advice",
+      "text": "The decider uses polynomial work space and can read a separate arbitrary polynomial-length advice string for each input length.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Arbitrary advice may encode an undecidable bit per length. The standard decider gets only its input and has a fixed program."
+    },
+    {
+      "id": "nondeterministic-logspace",
+      "text": "A nondeterministic decider uses at most $O(\\log(n+2))$ work-tape cells on every branch.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "This defines $\\mathsf{NL}$. By Savitch's theorem it fits in deterministic polylogarithmic space, strictly below polynomial space by the space hierarchy."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arora and Barak — Computational Complexity: space-bounded computation",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=92"
+    },
+    {
+      "title": "Arora and Barak — Computational Complexity: PSPACE and NL, Definition 4.5",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=94"
+    }
+  ]
+}

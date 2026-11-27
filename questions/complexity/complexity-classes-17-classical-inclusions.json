@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-17-classical-inclusions",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prerequisites": [
+    "complexity-classes-07-pspace-definition",
+    "complexity-classes-08-exp-definition"
+  ],
+  "prompt": "Which strict inclusion of standard complexity classes is a theorem for decision languages over a binary alphabet?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$\\mathrm{P}\\subsetneq\\mathrm{EXP}$",
+      "correct": true,
+      "explanation": "By the deterministic time hierarchy theorem, some languages decidable in exponential time require more than any polynomial time bound."
+    },
+    {
+      "id": "p-np",
+      "text": "$\\mathrm{P}\\subsetneq\\mathrm{NP}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "A deterministic polynomial-time decider gives an $\\mathrm{NP}$ verifier that can ignore its certificate. Whether the inclusion is strict is open."
+    },
+    {
+      "id": "np-pspace",
+      "text": "$\\mathrm{NP}\\subsetneq\\mathrm{PSPACE}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Searching all polynomial-length certificates while reusing space gives the inclusion. Its strictness is open."
+    },
+    {
+      "id": "pspace-exp",
+      "text": "$\\mathrm{PSPACE}\\subsetneq\\mathrm{EXP}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "A halting polynomial-space machine can visit at most exponentially many configurations. This gives containment, whose strictness is open."
+    },
+    {
+      "id": "p-conp",
+      "text": "$\\mathrm{P}\\subsetneq\\mathrm{coNP}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "$\\mathrm{P}$ is closed under complement, so this strictness claim is equivalent to $\\mathrm{P}\\ne\\mathrm{NP}$."
+    },
+    {
+      "id": "p-pspace",
+      "text": "$\\mathrm{P}\\subsetneq\\mathrm{PSPACE}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Polynomial time uses at most polynomial space. The space hierarchy theorem separates space bounds and does not settle this time-versus-space comparison."
+    },
+    {
+      "id": "conp-pspace",
+      "text": "$\\mathrm{coNP}\\subsetneq\\mathrm{PSPACE}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "$\\mathrm{PSPACE}$ is closed under complement, so strictness here is equivalent to strictness of $\\mathrm{NP}\\subseteq\\mathrm{PSPACE}$, which remains open."
+    },
+    {
+      "id": "np-exp",
+      "text": "$\\mathrm{NP}\\subsetneq\\mathrm{EXP}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Enumerating certificates proves inclusion. The deterministic time hierarchy separates deterministic budgets, so it leaves this comparison open."
+    },
+    {
+      "id": "conp-exp",
+      "text": "$\\mathrm{coNP}\\subsetneq\\mathrm{EXP}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$\\mathrm{EXP}$ is closed under complement. This strictness claim is equivalent to the open strictness claim for $\\mathrm{NP}\\subseteq\\mathrm{EXP}$."
+    },
+    {
+      "id": "np-conp",
+      "text": "$\\mathrm{NP}\\subsetneq\\mathrm{coNP}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Complementing all languages in the asserted inclusion would give the reverse inclusion, so this containment cannot be strict."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eric Blais, Models of Computation: Space Complexity",
+      "url": "https://cs.uwaterloo.ca/~eblais/cs365/w26/space"
+    },
+    {
+      "title": "MIT 6.006, Lecture 23: Computational Complexity",
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/216b0252d29c797488da497a761716a4_MIT6_006F11_lec23.pdf"
+    }
+  ]
+}

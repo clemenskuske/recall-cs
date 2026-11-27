@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-03-np-definition",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L\\subseteq\\{0,1\\}^*$. For each input $x\\in\\{0,1\\}^*$, put $W_x=\\{w\\in\\{0,1\\}^*:|w|\\le p(|x|)\\}$, where $p$ is a polynomial with nonnegative integer values on input lengths. A deterministic verifier $V(x,w)$ returns $0$ or $1$ in time polynomial in $|x|+|w|$. Which is the standard $\\mathsf{NP}$ requirement for a choice of $p$ and $V$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "For every $x$, $x\\in L\\iff\\exists w\\in W_x\\;\\; V(x,w)=1$.",
+      "correct": true,
+      "explanation": "A member has at least one short witness that passes the verifier, and every short candidate fails for each nonmember."
+    },
+    {
+      "id": "just-completeness",
+      "text": "For every $x$, $x\\in L\\implies\\exists w\\in W_x\\;\\; V(x,w)=1$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "An always-accepting verifier meets this condition for every language. A verifier must also rule out all witnesses for nonmembers."
+    },
+    {
+      "id": "just-soundness",
+      "text": "For every $x$, $(\\exists w\\in W_x\\;\\;V(x,w)=1)\\implies x\\in L$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "An always-rejecting verifier meets this condition for every language. Each member needs an accepting witness."
+    },
+    {
+      "id": "every-witness",
+      "text": "For every $x$, $x\\in L\\iff\\forall w\\in W_x\\;\\; V(x,w)=1$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This is the universal verifier form of $\\mathsf{coNP}$. In the $\\mathsf{NP}$ definition, a single accepting witness suffices."
+    },
+    {
+      "id": "unique-witness",
+      "text": "For every $x$, $x\\in L$ iff exactly one $w\\in W_x$ has $V(x,w)=1$, and otherwise every witness is rejected.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This adds an unambiguity restriction. The $\\mathsf{NP}$ verifier may accept many certificates for the same member."
+    },
+    {
+      "id": "dense-witnesses",
+      "text": "For every $x$, $x\\in L$ iff at least half the strings $w\\in W_x$ have $V(x,w)=1$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A majority threshold is a different acceptance rule. The $\\mathsf{NP}$ rule also accepts a member with one witness among exponentially many candidates."
+    },
+    {
+      "id": "constructible-witness",
+      "text": "For every $x$, $x\\in L$ iff some $w\\in W_x$ has $V(x,w)=1$, and a deterministic polynomial-time algorithm finds such a $w$ on every member.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A finder together with the verifier gives a polynomial-time decider. The $\\mathsf{NP}$ definition only requires verification."
+    },
+    {
+      "id": "short-logarithmic",
+      "text": "For every $x$, $x\\in L$ iff some $w\\in W_x$ of length $O(\\log(|x|+2))$ has $V(x,w)=1$, with a uniform constant in the length bound.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "There are only polynomially many logarithmic-length strings, so a deterministic decider could try all of them in polynomial time."
+    },
+    {
+      "id": "exponential-certificate",
+      "text": "For every $x$, $x\\in L$ iff some binary string $w$ of length at most $2^{p(|x|)}$ has $V(x,w)=1$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "An exponential-length witness with verification polynomial in its combined length gives the certificate bound for $\\mathsf{NEXP}$."
+    },
+    {
+      "id": "unbounded-certificate",
+      "text": "For every $x$, $x\\in L$ iff some finite binary string $w$ has $V(x,w)=1$, with no length bound on $w$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Unbounded certificates can encode an entire accepting computation of a recognizer, even for an undecidable language."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arora and Barak — Computational Complexity: the polynomial-time verifier definition of NP",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=56"
+    }
+  ]
+}

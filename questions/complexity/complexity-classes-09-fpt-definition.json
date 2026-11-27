@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-09-fpt-definition",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L$ be a parameterized decision problem with instances $(x,k)$, where $x$ is a binary string, $k$ is a nonnegative integer, and $n$ is the total encoded length, taken to be at least $2$. In each choice you may choose computable functions $f,g$ from nonnegative to positive integers and a positive integer constant $c$ as needed. Which condition defines membership in $\\mathrm{FPT}$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "One deterministic decider runs in at most $f(k)n^c$ steps on every instance.",
+      "correct": true,
+      "explanation": "The parameter can change the prefactor arbitrarily within computability. The degree of the input-size polynomial stays fixed across all parameter values."
+    },
+    {
+      "id": "only-polynomial",
+      "text": "One deterministic decider runs in at most $n^c$ steps on every instance.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This requires polynomial time in the total length, even when the parameter grows. FPT permits an additional computable factor of $k$ alone."
+    },
+    {
+      "id": "only-parameter",
+      "text": "One deterministic decider runs in at most $f(k)$ steps on every instance.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "FPT allows polynomial work in the rest of the input. For example, testing whether a binary string ends in $1$ can require reading to its end even at a fixed parameter value."
+    },
+    {
+      "id": "size-dependent-factor",
+      "text": "One deterministic decider runs in at most $f(n)(k+1)^c$ steps on every instance.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The unrestricted factor here depends on the total input length. A computable function of $n$ can grow faster than any polynomial even on a single slice."
+    },
+    {
+      "id": "parametric-exponent",
+      "text": "One deterministic decider runs in at most $f(k)n^{g(k)}$ steps on every instance.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This is the uniform XP bound. It permits the polynomial degree to grow with $k$, which the FPT bound keeps fixed."
+    },
+    {
+      "id": "single-exponential",
+      "text": "One deterministic decider runs in at most $2^{ck}n^c$ steps on every instance.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This is a sufficient single-exponential bound. The definition of FPT places no exponential ceiling on the computable prefactor."
+    },
+    {
+      "id": "exponential-input",
+      "text": "One deterministic decider runs in at most $f(k)2^{cn}$ steps on every instance.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "At fixed $k$ this can be exponential in the input length, whereas FPT guarantees a polynomial in that length."
+    },
+    {
+      "id": "pointwise-machines",
+      "text": "For each fixed $k$, some deterministic machine decides that slice in polynomial time.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Independent slice deciders give no effective method to solve the problem with $k$ supplied as part of the input."
+    },
+    {
+      "id": "parameter-enumeration",
+      "text": "One deterministic decider runs in at most $n^{c+k}$ steps on every instance.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Subtracting any fixed candidate exponent from $c+k$ still leaves a positive power for large $k$. On such a slice the ratio grows without bound as $n$ increases."
+    },
+    {
+      "id": "space-for-time",
+      "text": "One deterministic decider uses at most $f(k)n^c$ work-tape cells on every instance.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A space bound allows a machine to reuse its cells for many more steps. FPT is defined using running time."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+      "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+    }
+  ]
+}

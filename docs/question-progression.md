@@ -1,12 +1,13 @@
 # Question progression
 
-The learner requested harder questions that unlock after their prerequisites have been answered correctly twice. The current bank uses 20 entry questions and 52 dependent questions, across the three requested topics.
+The learner requested harder questions that unlock after their prerequisites have been answered correctly twice. The current bank uses 25 entry questions and 68 dependent questions across four topics.
 
 | Topic | Entry questions | Unlock later | Progression |
 | --- | ---: | ---: | --- |
 | Dense graph classes | 5 | 23 | Recognise notions → formal definitions → structural comparisons and characterisations |
 | Relations | 9 | 21 | Recognise properties → quantified definitions → equivalence/order combinations and distinctions |
 | Logic | 6 | 8 | Recognise laws → identify their formulas → compare operators and apply duality |
+| Complexity classes | 5 | 16 | Define classical and parameterized classes → classify running times → compare containments and apply reductions |
 
 These are editorial learning sequences, not measured rankings of difficulty. They do not introduce new topics or alter any existing question's mathematical content.
 

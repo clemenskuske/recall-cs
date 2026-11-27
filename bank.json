@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "6f8135ba48525d3b",
+  "version": "1a9ef868c050bc9e",
   "topics": [
     {
       "id": "dense-graph-classes",
@@ -24,6 +24,14 @@
       "description": "Commutativity, associativity, distributivity, and the laws of Boolean logic.",
       "symbol": "braces",
       "color": "sage",
+      "defaultSelected": false
+    },
+    {
+      "id": "complexity",
+      "title": "Complexity classes",
+      "description": "P, NP, coNP, PSPACE, EXP, FPT, XP, and W[1], with definitions and comparisons.",
+      "symbol": "braces",
+      "color": "sand",
       "defaultSelected": false
     }
   ],
@@ -6575,6 +6583,1902 @@
       "prerequisites": [
         "logic-20-distributivity-law",
         "logic-25-neutral-and-absorbing"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-01-p-definition",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L\\subseteq\\{0,1\\}^*$ be a decision language and let $n$ denote the input length. Which condition defines $L\\in\\mathsf{P}$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "One deterministic Turing machine decides $L$ in polynomial worst-case time in $n$.",
+          "correct": true,
+          "explanation": "A single machine gives a correct yes-or-no answer for every input within one polynomial bound."
+        },
+        {
+          "id": "exponential-time",
+          "text": "One deterministic Turing machine decides $L$ in worst-case time $2^{n^{O(1)}}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This defines $\\mathsf{EXP}$. Its bound permits superpolynomial time."
+        },
+        {
+          "id": "exponential-space",
+          "text": "One deterministic Turing machine decides $L$ in worst-case work space $2^{n^{O(1)}}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This defines $\\mathsf{EXPSPACE}$. It bounds memory use, with an exponential allowance."
+        },
+        {
+          "id": "decidable",
+          "text": "One deterministic Turing machine decides $L$ and halts on all inputs, with an arbitrary finite running time.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This is decidability. The running time of a decider can grow faster than every polynomial."
+        },
+        {
+          "id": "nonuniform-circuits",
+          "text": "For each length, a Boolean circuit of polynomial size in $n$ decides $L$ on that length, with arbitrary circuit choices across lengths.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Without a uniform generation requirement, circuits can encode even an undecidable bit per length."
+        },
+        {
+          "id": "quasipolynomial",
+          "text": "One deterministic Turing machine decides $L$ in worst-case time $2^{O((\\log(n+2))^2)}$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This quasipolynomial bound allows more time than any fixed power of the input length."
+        },
+        {
+          "id": "infinitely-many-lengths",
+          "text": "One deterministic Turing machine decides $L$ in polynomial worst-case time on infinitely many input lengths.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "An infinite set of easy lengths can coexist with arbitrarily hard remaining lengths."
+        },
+        {
+          "id": "average-time",
+          "text": "One deterministic Turing machine decides $L$ in polynomial average time over uniformly random strings of each length.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A few costly strings at a given length can be hidden by many cheap ones in the average."
+        },
+        {
+          "id": "machine-per-length",
+          "text": "For each input length, some deterministic Turing machine decides $L$ at that length in polynomial time, with no bound on its description size.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A machine chosen separately for one length can hardcode the answers in its finite control and read each input once."
+        },
+        {
+          "id": "numeric-value",
+          "text": "One deterministic Turing machine decides $L$ in time polynomial in $n+v$, where $v$ is the input's binary integer value, taken as zero for the empty string.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "An $n$-bit integer can have value $2^n-1$, so a polynomial in that value can be exponential in the encoding length."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Arora and Barak — Computational Complexity: deterministic polynomial time",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=43"
+        },
+        {
+          "title": "Arora and Barak — Computational Complexity: polynomial-size circuits and uniformity",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=119"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-02-p-name",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L\\subseteq\\{0,1\\}^*$. A single deterministic algorithm takes the unary string $1^n$ for any length $n\\ge 0$ and outputs, in polynomial time in $n$, an explicit $n$-input circuit over a fixed finite Boolean basis deciding $L$ on strings of length $n$. Which standard complexity class does this condition characterize?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$\\mathsf{P}$",
+          "correct": true,
+          "explanation": "Generate the circuit for the input length and evaluate it. Conversely, a polynomial-time computation can be unrolled into a circuit that is generated in polynomial time."
+        },
+        {
+          "id": "exp",
+          "text": "$\\mathsf{EXP}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "$\\mathsf{EXP}$ allows deterministic time exponential in a polynomial in the input length. Generation and evaluation here are both polynomial."
+        },
+        {
+          "id": "expspace",
+          "text": "$\\mathsf{EXPSPACE}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "$\\mathsf{EXPSPACE}$ bounds work space by an exponential of a polynomial. The explicit circuit procedure gives a polynomial time bound."
+        },
+        {
+          "id": "decidable",
+          "text": "Decidable languages",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Every language in this characterization is decidable. Some decidable languages require superpolynomial time."
+        },
+        {
+          "id": "np-complete",
+          "text": "$\\mathsf{NP}$-complete languages",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Uniform circuits impose no hardness condition. For example, the empty language has such circuits and receives no many-one reduction from a language with a member."
+        },
+        {
+          "id": "recognizable",
+          "text": "Turing-recognizable languages",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A recognizer may loop on nonmembers. The generated circuit returns a yes-or-no answer for every input."
+        },
+        {
+          "id": "regular",
+          "text": "Regular languages",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Regular languages are decidable by finite automata. The circuit condition also covers nonregular languages, such as strings of zeroes followed by an equal number of ones."
+        },
+        {
+          "id": "p-poly",
+          "text": "$\\mathsf{P}/\\mathsf{poly}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$\\mathsf{P}/\\mathsf{poly}$ requires only polynomial-size circuits. Here one algorithm must also generate their descriptions."
+        },
+        {
+          "id": "e",
+          "text": "$\\mathsf{E}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$\\mathsf{E}$ allows deterministic time $2^{O(n)}$ for input length $n$. The time hierarchy gives languages in $\\mathsf{E}$ outside $\\mathsf{P}$."
+        },
+        {
+          "id": "co-recognizable",
+          "text": "Co-Turing-recognizable languages",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A language is co-Turing-recognizable when its complement is Turing-recognizable. This can hold even when the language is undecidable."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Arora and Barak — Computational Complexity: uniform Boolean circuits, Theorem 6.7",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=120"
+        },
+        {
+          "title": "Arora and Barak — Computational Complexity: deterministic time hierarchy",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=82"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-01-p-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-03-np-definition",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L\\subseteq\\{0,1\\}^*$. For each input $x\\in\\{0,1\\}^*$, put $W_x=\\{w\\in\\{0,1\\}^*:|w|\\le p(|x|)\\}$, where $p$ is a polynomial with nonnegative integer values on input lengths. A deterministic verifier $V(x,w)$ returns $0$ or $1$ in time polynomial in $|x|+|w|$. Which is the standard $\\mathsf{NP}$ requirement for a choice of $p$ and $V$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "For every $x$, $x\\in L\\iff\\exists w\\in W_x\\;\\; V(x,w)=1$.",
+          "correct": true,
+          "explanation": "A member has at least one short witness that passes the verifier, and every short candidate fails for each nonmember."
+        },
+        {
+          "id": "just-completeness",
+          "text": "For every $x$, $x\\in L\\implies\\exists w\\in W_x\\;\\; V(x,w)=1$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "An always-accepting verifier meets this condition for every language. A verifier must also rule out all witnesses for nonmembers."
+        },
+        {
+          "id": "just-soundness",
+          "text": "For every $x$, $(\\exists w\\in W_x\\;\\;V(x,w)=1)\\implies x\\in L$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "An always-rejecting verifier meets this condition for every language. Each member needs an accepting witness."
+        },
+        {
+          "id": "every-witness",
+          "text": "For every $x$, $x\\in L\\iff\\forall w\\in W_x\\;\\; V(x,w)=1$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This is the universal verifier form of $\\mathsf{coNP}$. In the $\\mathsf{NP}$ definition, a single accepting witness suffices."
+        },
+        {
+          "id": "unique-witness",
+          "text": "For every $x$, $x\\in L$ iff exactly one $w\\in W_x$ has $V(x,w)=1$, and otherwise every witness is rejected.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This adds an unambiguity restriction. The $\\mathsf{NP}$ verifier may accept many certificates for the same member."
+        },
+        {
+          "id": "dense-witnesses",
+          "text": "For every $x$, $x\\in L$ iff at least half the strings $w\\in W_x$ have $V(x,w)=1$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A majority threshold is a different acceptance rule. The $\\mathsf{NP}$ rule also accepts a member with one witness among exponentially many candidates."
+        },
+        {
+          "id": "constructible-witness",
+          "text": "For every $x$, $x\\in L$ iff some $w\\in W_x$ has $V(x,w)=1$, and a deterministic polynomial-time algorithm finds such a $w$ on every member.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A finder together with the verifier gives a polynomial-time decider. The $\\mathsf{NP}$ definition only requires verification."
+        },
+        {
+          "id": "short-logarithmic",
+          "text": "For every $x$, $x\\in L$ iff some $w\\in W_x$ of length $O(\\log(|x|+2))$ has $V(x,w)=1$, with a uniform constant in the length bound.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "There are only polynomially many logarithmic-length strings, so a deterministic decider could try all of them in polynomial time."
+        },
+        {
+          "id": "exponential-certificate",
+          "text": "For every $x$, $x\\in L$ iff some binary string $w$ of length at most $2^{p(|x|)}$ has $V(x,w)=1$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "An exponential-length witness with verification polynomial in its combined length gives the certificate bound for $\\mathsf{NEXP}$."
+        },
+        {
+          "id": "unbounded-certificate",
+          "text": "For every $x$, $x\\in L$ iff some finite binary string $w$ has $V(x,w)=1$, with no length bound on $w$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Unbounded certificates can encode an entire accepting computation of a recognizer, even for an undecidable language."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Arora and Barak — Computational Complexity: the polynomial-time verifier definition of NP",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=56"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-04-np-name",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L\\subseteq\\{0,1\\}^*$. A nondeterministic Turing machine halts on every branch in time polynomial in input length. It accepts a string as a member of $L$ iff at least one branch accepts. Which class is defined by this machine rule?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$\\mathsf{NP}$",
+          "correct": true,
+          "explanation": "The choices on an accepting branch can be a polynomial-length certificate. A deterministic verifier checks whether those choices produce acceptance."
+        },
+        {
+          "id": "p",
+          "text": "$\\mathsf{P}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "$\\mathsf{P}$ uses deterministic polynomial time. This definition allows many possible branches."
+        },
+        {
+          "id": "pspace",
+          "text": "$\\mathsf{PSPACE}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "$\\mathsf{PSPACE}$ uses a polynomial work-space bound. The rule here bounds the length of every branch."
+        },
+        {
+          "id": "exp",
+          "text": "$\\mathsf{EXP}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "$\\mathsf{EXP}$ uses deterministic exponential time. Enumerating all of the branches can give that upper bound for these languages."
+        },
+        {
+          "id": "conp",
+          "text": "$\\mathsf{coNP}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The corresponding universal rule for $\\mathsf{coNP}$ accepts a string when every branch accepts."
+        },
+        {
+          "id": "rp",
+          "text": "$\\mathsf{RP}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "$\\mathsf{RP}$ needs acceptance probability bounded below by a positive constant on members. One accepting branch can have exponentially small probability."
+        },
+        {
+          "id": "nexp",
+          "text": "$\\mathsf{NEXP}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "$\\mathsf{NEXP}$ permits branch lengths exponential in a polynomial in the input length. The stated branch bound is polynomial."
+        },
+        {
+          "id": "up",
+          "text": "$\\mathsf{UP}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$\\mathsf{UP}$ requires at most one accepting branch per input. The rule here permits more."
+        },
+        {
+          "id": "pp",
+          "text": "$\\mathsf{PP}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$\\mathsf{PP}$ uses a probability strictly greater than one half under polynomial-time random choices. A single accepting branch need not reach that threshold."
+        },
+        {
+          "id": "nl",
+          "text": "$\\mathsf{NL}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$\\mathsf{NL}$ bounds nondeterministic work space logarithmically in input length. Polynomial-time branches can use more space."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Arora and Barak — Computational Complexity: nondeterministic polynomial time, Theorem 2.6",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=58"
+        },
+        {
+          "title": "Arora and Barak — Computational Complexity: probabilistic computation",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=133"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-03-np-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-05-conp-definition",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L\\subseteq\\{0,1\\}^*$ be a decision language and let $\\overline L=\\{0,1\\}^*\\setminus L$. Which condition is the standard complement definition of $L\\in\\mathsf{coNP}$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$\\overline L\\in\\mathsf{NP}$.",
+          "correct": true,
+          "explanation": "Complementing exchanges members and nonmembers, so the NP verifier for the complement certifies no-instances of the original language."
+        },
+        {
+          "id": "outside-np",
+          "text": "$L\\notin\\mathsf{NP}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Complementation acts on each language. For example, $\\varnothing$ is in both classes because it and its complement are decidable in polynomial time."
+        },
+        {
+          "id": "same-language-np",
+          "text": "$L\\in\\mathsf{NP}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This calls for certificates of membership in the original language. Complementing requires certificates of nonmembership."
+        },
+        {
+          "id": "both-in-np",
+          "text": "$L\\in\\mathsf{NP}$ and $\\overline L\\in\\mathsf{NP}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This defines $\\mathsf{NP}\\cap\\mathsf{coNP}$. The standard $\\mathsf{coNP}$ condition places its verifier requirement on $\\overline L$ alone."
+        },
+        {
+          "id": "decide-complement",
+          "text": "$\\overline L$ has a deterministic polynomial-time decider.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Flipping the output makes this a definition of $\\mathsf{P}$. The complement definition of $\\mathsf{coNP}$ uses an $\\mathsf{NP}$ verifier."
+        },
+        {
+          "id": "complement-hard",
+          "text": "$\\overline L$ is $\\mathsf{NP}$-hard under polynomial-time many-one reductions.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Hardness concerns reductions into $\\overline L$. A verifier for $\\overline L$ gives membership in $\\mathsf{NP}$."
+        },
+        {
+          "id": "complement-complete",
+          "text": "$\\overline L$ is $\\mathsf{NP}$-complete under polynomial-time many-one reductions.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This adds a hardness requirement. For example, the empty language belongs to $\\mathsf{NP}$ and receives no many-one reduction from any language with a member."
+        },
+        {
+          "id": "either-in-np",
+          "text": "At least one of $L$ and $\\overline L$ is in $\\mathsf{NP}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "This gives the union $\\mathsf{NP}\\cup\\mathsf{coNP}$. Only the status of $\\overline L$ enters the complement definition."
+        },
+        {
+          "id": "recognizable-complement",
+          "text": "$\\overline L$ is Turing-recognizable, with no time bound.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Recognizability lets the machine loop on nonmembers and gives no short-witness guarantee. Such complements can even be undecidable."
+        },
+        {
+          "id": "relative-complement",
+          "text": "$L=U\\setminus A$ for some $U\\subseteq\\{0,1\\}^*$ and some $A\\in\\mathsf{NP}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "With $U$ freely chosen, every language satisfies this by taking $U=L$ and $A=\\varnothing$. The universe for the standard complement is all binary strings."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Carnegie Mellon 15-451 — More NP-Complete Problems, Definition 23.6",
+          "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15451-s04/www/Lectures/chapter23.pdf"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-03-np-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-06-conp-name",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L\\subseteq\\{0,1\\}^*$. For a polynomial $p$ with nonnegative integer values on input lengths and a deterministic polynomial-time predicate $V(x,w)$, every binary input $x$ satisfies $x\\in L$ iff $V(x,w)=1$ for every binary string $w$ of length $p(|x|)$. Which class has this universal verifier definition?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$\\mathsf{coNP}$",
+          "correct": true,
+          "explanation": "Negating membership gives one short $w$ with $V(x,w)=0$. This is an $\\mathsf{NP}$ certificate for the complement."
+        },
+        {
+          "id": "np",
+          "text": "$\\mathsf{NP}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The $\\mathsf{NP}$ definition requires at least one accepting certificate for a member. The universal rule requires every candidate to pass."
+        },
+        {
+          "id": "p",
+          "text": "$\\mathsf{P}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "$\\mathsf{P}$ requires polynomial-time decision from $x$ alone. The verification bound applies to each candidate and there can be exponentially many."
+        },
+        {
+          "id": "pspace",
+          "text": "$\\mathsf{PSPACE}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "$\\mathsf{PSPACE}$ is defined by a polynomial work-space bound for decision. Testing the universal condition fits that bound by reusing storage across candidates."
+        },
+        {
+          "id": "conexp",
+          "text": "$\\mathsf{coNEXP}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The complement class of $\\mathsf{NEXP}$ allows certificates of exponential length for nonmembers. Here the length is polynomial."
+        },
+        {
+          "id": "conp-complete",
+          "text": "$\\mathsf{coNP}$-complete languages",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Completeness also requires every $\\mathsf{coNP}$ language to reduce to the language under the specified reduction notion, usually polynomial-time many-one."
+        },
+        {
+          "id": "rp",
+          "text": "$\\mathsf{RP}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "$\\mathsf{RP}$ allows no false positives. Checking a random candidate could accept a nonmember with a lone rejecting candidate."
+        },
+        {
+          "id": "corp",
+          "text": "$\\mathsf{coRP}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$\\mathsf{coRP}$ has a bounded probability of false positives and no false negatives. The universal verifier allows a single rejecting witness among exponentially many for a nonmember."
+        },
+        {
+          "id": "np-and-conp",
+          "text": "$\\mathsf{NP}\\cap\\mathsf{coNP}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The intersection calls for existential certificates for members and for nonmembers. The universal rule supplies the latter by negation."
+        },
+        {
+          "id": "pi2p",
+          "text": "$\\mathsf{\\Pi}_2^{\\mathsf{P}}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "This level of the polynomial hierarchy defines membership using a universal block followed by an existential block. This rule specifies only the universal block."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Arora and Barak — Computational Complexity: the universal verifier definition of coNP",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=72"
+        },
+        {
+          "title": "Arora and Barak — Computational Complexity: quantifier definitions in the polynomial hierarchy",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=108"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-05-conp-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-07-pspace-definition",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L\\subseteq\\{0,1\\}^*$ be a decision language. A Turing machine has an endmarked read-only input tape and read/write work tapes. Let $n$ denote the input length. Which worst-case resource bound is used in the standard deterministic definition of $L\\in\\mathsf{PSPACE}$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "The decider uses at most polynomially many work-tape cells in $n$.",
+          "correct": true,
+          "explanation": "A polynomial work-space bound limits the cells used. The decider can reuse them across its computation."
+        },
+        {
+          "id": "deterministic-time",
+          "text": "The decider takes at most polynomially many steps in $n$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This is the time bound for $\\mathsf{P}$. A polynomial work-space bound can allow exponentially many steps."
+        },
+        {
+          "id": "exponential-workspace",
+          "text": "The decider uses at most $2^{n^{O(1)}}$ work-tape cells.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This is the work-space bound for $\\mathsf{EXPSPACE}$, which allows more than polynomial work space."
+        },
+        {
+          "id": "input-space",
+          "text": "The decider reads at most polynomially many distinct input-tape cells in $n$, with no bound on work space.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The input already occupies $n$ cells. Bounding the read-only input region gives no bound on writable storage."
+        },
+        {
+          "id": "quasilogarithmic-space",
+          "text": "The decider uses at most $O((\\log(n+2))^2)$ work-tape cells.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The space hierarchy theorem separates this polylogarithmic bound from polynomial work space."
+        },
+        {
+          "id": "nondeterministic-time",
+          "text": "A nondeterministic decider takes at most polynomially many steps per branch in $n$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This is the time bound for $\\mathsf{NP}$. The deterministic definition of $\\mathsf{PSPACE}$ bounds work space."
+        },
+        {
+          "id": "exponential-time",
+          "text": "The decider takes at most $2^{n^{O(1)}}$ steps.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This defines $\\mathsf{EXP}$. The configuration bound gives exponential time for polynomial-space deciders, but the definition measures work-tape cells."
+        },
+        {
+          "id": "configuration-count",
+          "text": "The decider visits at most polynomially many distinct complete machine configurations on each input.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A halting deterministic run cannot repeat a complete configuration. This count therefore bounds time as well as work space."
+        },
+        {
+          "id": "length-advice",
+          "text": "The decider uses polynomial work space and can read a separate arbitrary polynomial-length advice string for each input length.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Arbitrary advice may encode an undecidable bit per length. The standard decider gets only its input and has a fixed program."
+        },
+        {
+          "id": "nondeterministic-logspace",
+          "text": "A nondeterministic decider uses at most $O(\\log(n+2))$ work-tape cells on every branch.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "This defines $\\mathsf{NL}$. By Savitch's theorem it fits in deterministic polylogarithmic space, strictly below polynomial space by the space hierarchy."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Arora and Barak — Computational Complexity: space-bounded computation",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=92"
+        },
+        {
+          "title": "Arora and Barak — Computational Complexity: PSPACE and NL, Definition 4.5",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=94"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-08-exp-definition",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L\\subseteq\\{0,1\\}^*$ be a decision language and $n$ the input length. What is the standard deterministic time bound in the definition of $L\\in\\mathsf{EXP}$ (also called $\\mathsf{EXPTIME}$)?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "A decider runs in worst-case time $O(2^{n^c})$ for some constant integer $c\\ge 1$.",
+          "correct": true,
+          "explanation": "The degree $c$ may depend on the language and machine but stays fixed across all inputs. This allows time exponential in any fixed polynomial in $n$."
+        },
+        {
+          "id": "polytime",
+          "text": "A decider runs in worst-case time $O(n^c)$ for some constant integer $c\\ge 1$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This polynomial bound defines $\\mathsf{P}$. The time hierarchy separates it from $\\mathsf{EXP}$."
+        },
+        {
+          "id": "exp-workspace",
+          "text": "A decider uses at most $O(2^{n^c})$ work-tape cells for some constant integer $c\\ge 1$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This is a space bound for $\\mathsf{EXPSPACE}$. The definition of $\\mathsf{EXP}$ bounds steps."
+        },
+        {
+          "id": "double-exponential",
+          "text": "A decider runs in worst-case time $O(2^{2^{n^c}})$ for some constant integer $c\\ge 1$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This defines double-exponential time. A polynomial in the exponent suffices for $\\mathsf{EXP}$."
+        },
+        {
+          "id": "linear-exponent",
+          "text": "A decider runs in worst-case time $O(2^{cn})$ for some constant integer $c\\ge 1$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This defines $\\mathsf{E}$, with a linear exponent. The time hierarchy separates it from $\\mathsf{EXP}$, which permits higher-degree exponents."
+        },
+        {
+          "id": "nondeterministic-time",
+          "text": "A nondeterministic decider halts on every branch in $O(2^{n^c})$ time for some constant integer $c\\ge 1$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This defines $\\mathsf{NEXP}$. The $\\mathsf{EXP}$ definition uses a deterministic decider."
+        },
+        {
+          "id": "exponential-lower-bound",
+          "text": "Every decider requires $2^{\\Omega(n)}$ worst-case time.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Membership is an upper bound on the time of some decider. Languages with much faster deciders, including all of $\\mathsf{P}$, belong too."
+        },
+        {
+          "id": "every-exponent",
+          "text": "For each real constant $c>0$, some decider runs in worst-case time $O(2^{n^c})$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Allowing a machine for every $c$, even $c$ below $1$, imposes stronger bounds. $\\mathsf{EXP}$ needs one fixed exponent."
+        },
+        {
+          "id": "fixed-quadratic",
+          "text": "A decider runs in worst-case time $O(2^{n^2})$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Fixing the exponent to degree two excludes languages requiring more time by the time hierarchy theorem."
+        },
+        {
+          "id": "quasipolynomial-time",
+          "text": "A decider runs in worst-case time $O(2^{(\\log(n+2))^c})$ for some constant integer $c\\ge 1$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A polynomial in the logarithm gives a quasipolynomial time bound. A polynomial in the input length itself permits larger bounds."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Arora and Barak — Computational Complexity: EXP and NEXP, Definition 2.24",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=73"
+        },
+        {
+          "title": "Arora and Barak — Computational Complexity: deterministic time hierarchy",
+          "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=82"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-01-p-definition",
+        "complexity-classes-07-pspace-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-09-fpt-definition",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L$ be a parameterized decision problem with instances $(x,k)$, where $x$ is a binary string, $k$ is a nonnegative integer, and $n$ is the total encoded length, taken to be at least $2$. In each choice you may choose computable functions $f,g$ from nonnegative to positive integers and a positive integer constant $c$ as needed. Which condition defines membership in $\\mathrm{FPT}$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "One deterministic decider runs in at most $f(k)n^c$ steps on every instance.",
+          "correct": true,
+          "explanation": "The parameter can change the prefactor arbitrarily within computability. The degree of the input-size polynomial stays fixed across all parameter values."
+        },
+        {
+          "id": "only-polynomial",
+          "text": "One deterministic decider runs in at most $n^c$ steps on every instance.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This requires polynomial time in the total length, even when the parameter grows. FPT permits an additional computable factor of $k$ alone."
+        },
+        {
+          "id": "only-parameter",
+          "text": "One deterministic decider runs in at most $f(k)$ steps on every instance.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "FPT allows polynomial work in the rest of the input. For example, testing whether a binary string ends in $1$ can require reading to its end even at a fixed parameter value."
+        },
+        {
+          "id": "size-dependent-factor",
+          "text": "One deterministic decider runs in at most $f(n)(k+1)^c$ steps on every instance.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The unrestricted factor here depends on the total input length. A computable function of $n$ can grow faster than any polynomial even on a single slice."
+        },
+        {
+          "id": "parametric-exponent",
+          "text": "One deterministic decider runs in at most $f(k)n^{g(k)}$ steps on every instance.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This is the uniform XP bound. It permits the polynomial degree to grow with $k$, which the FPT bound keeps fixed."
+        },
+        {
+          "id": "single-exponential",
+          "text": "One deterministic decider runs in at most $2^{ck}n^c$ steps on every instance.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This is a sufficient single-exponential bound. The definition of FPT places no exponential ceiling on the computable prefactor."
+        },
+        {
+          "id": "exponential-input",
+          "text": "One deterministic decider runs in at most $f(k)2^{cn}$ steps on every instance.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "At fixed $k$ this can be exponential in the input length, whereas FPT guarantees a polynomial in that length."
+        },
+        {
+          "id": "pointwise-machines",
+          "text": "For each fixed $k$, some deterministic machine decides that slice in polynomial time.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Independent slice deciders give no effective method to solve the problem with $k$ supplied as part of the input."
+        },
+        {
+          "id": "parameter-enumeration",
+          "text": "One deterministic decider runs in at most $n^{c+k}$ steps on every instance.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Subtracting any fixed candidate exponent from $c+k$ still leaves a positive power for large $k$. On such a slice the ratio grows without bound as $n$ increases."
+        },
+        {
+          "id": "space-for-time",
+          "text": "One deterministic decider uses at most $f(k)n^c$ work-tape cells on every instance.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A space bound allows a machine to reuse its cells for many more steps. FPT is defined using running time."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+          "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-10-fpt-name",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L$ be a parameterized decision problem with instances $(x,k)$, where $x$ is a binary string, $k$ is a nonnegative integer, and $n$ is the total encoded length, taken to be at least $2$. One deterministic decider runs in at most $2^{2^k}+kn^3$ steps on every instance. What can you conclude from this bound alone?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$L$ is in $\\mathrm{FPT}$ because the two terms fit a single computable prefactor and one fixed input exponent.",
+          "correct": true,
+          "explanation": "Since $n\\ge2$, the bound is at most $(2^{2^k}+k)n^3$. The prefactor depends only on $k$ and the exponent is always $3$."
+        },
+        {
+          "id": "ordinary-polynomial",
+          "text": "$L$ is in $\\mathrm{P}$ because the input-length term is cubic.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The first term also depends on the input through $k$. The stated bound can grow faster than a polynomial in the total length."
+        },
+        {
+          "id": "too-fast-in-parameter",
+          "text": "$L$ is outside $\\mathrm{FPT}$ because the parameter term is doubly exponential.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "FPT allows any computable prefactor of the parameter. In addition, an upper bound cannot rule out a faster decider."
+        },
+        {
+          "id": "sum-forbidden",
+          "text": "$L$ is in $\\mathrm{XP}$ but the bound fails to establish $\\mathrm{FPT}$ because it is a sum.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Multiplying the first summand by $n^3\\ge1$ yields a bound of the required FPT form."
+        },
+        {
+          "id": "coefficient-forbidden",
+          "text": "$L$ is in $\\mathrm{XP}$ but the bound fails to establish $\\mathrm{FPT}$ because $k$ multiplies $n^3$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The multiplier can depend on $k$. Only the exponent of $n$ must be independent of $k$."
+        },
+        {
+          "id": "growth-condition",
+          "text": "$L$ is in $\\mathrm{FPT}$ only if the inputs satisfy $k\\le\\log_2 n$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The FPT bound separates parameter dependence from input-size dependence for all valid parameter values. It needs no logarithmic restriction on $k$."
+        },
+        {
+          "id": "fixed-slices-only",
+          "text": "The bound supplies polynomial time on individual slices but gives no uniform guarantee.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The same decider works across all parameter values. Its upper bound also uses a single computable formula."
+        },
+        {
+          "id": "unknown-multiplier",
+          "text": "$L$ is in $\\mathrm{XP}$ but FPT membership requires knowing whether a parameter-only factor is computable.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The explicit factor $2^{2^k}+k$ is computable. How long it takes to evaluate is irrelevant to its use as an upper bound here."
+        },
+        {
+          "id": "xp-excluded",
+          "text": "$L$ is in $\\mathrm{FPT}$ and outside $\\mathrm{XP}$ because the exponent is fixed.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "XP allows a parameter-dependent exponent and allows it to be constant. Every FPT bound is an XP bound."
+        },
+        {
+          "id": "separate-machine",
+          "text": "$L$ is in $\\mathrm{FPT}$ only if there is another decider that takes $k$ as a separate, fixed input.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The decider already handles $(x,k)$ uniformly. The bound only separates how $k$ and $n$ contribute to its running time."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+          "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-09-fpt-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-11-xp-definition",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L$ be a parameterized decision problem with instances $(x,k)$, where $x$ is a binary string, $k$ is a nonnegative integer, and $n$ is the total encoded length, taken to be at least $2$. In each choice you may choose computable functions $f,g$ from nonnegative to positive integers and a positive integer constant $c$ as needed. Which condition defines membership in uniform $\\mathrm{XP}$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "One deterministic decider runs in at most $f(k)n^{g(k)}$ steps on every instance.",
+          "correct": true,
+          "explanation": "Fixing $k$ makes both the multiplier and the degree constants, so the resulting time bound is polynomial. The single decider and computable bounds apply across all slices."
+        },
+        {
+          "id": "parameter-only",
+          "text": "One deterministic decider runs in at most $f(k)$ steps on every instance.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "XP allows work that grows polynomially with the input length within each slice. A bound by $f(k)$ alone forbids that growth."
+        },
+        {
+          "id": "parameter-base",
+          "text": "One deterministic decider runs in at most $(k+2)^n$ steps on every instance.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "When $k$ is fixed, this bound remains exponential in $n$. An XP bound is polynomial in $n$ for each fixed $k$."
+        },
+        {
+          "id": "unrestricted-length",
+          "text": "One deterministic decider runs in at most $f(n)(k+1)^c$ steps on every instance.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The arbitrary computable factor is attached to input length. In XP it is the parameter $k$ that controls the allowed multiplier and polynomial degree."
+        },
+        {
+          "id": "fpt-bound",
+          "text": "One deterministic decider runs in at most $f(k)n^c$ steps on every instance.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This is the FPT definition. It gives XP membership, but is stronger than the XP requirement because the degree must be fixed across slices."
+        },
+        {
+          "id": "forced-linear-exponent",
+          "text": "One deterministic decider runs in at most $f(k)n^{k+c}$ steps on every instance.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This is a sufficient XP bound. XP allows any computable dependence of the degree on $k$, with no required ceiling of $k+c$."
+        },
+        {
+          "id": "slice-space",
+          "text": "One deterministic decider uses at most $f(k)n^{g(k)}$ work-tape cells on every instance.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This limits space usage on each slice. It leaves open how many steps the machine takes, which XP bounds."
+        },
+        {
+          "id": "individual-deciders",
+          "text": "For each fixed $k$, some deterministic machine decides that slice in polynomial time.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "That is the pointwise condition. The machines need not be obtainable from $k$ by any effective procedure, so the condition gives no uniform decider."
+        },
+        {
+          "id": "parameter-preprocessing",
+          "text": "One deterministic decider runs in at most $f(k)+n^c$ steps on every instance.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Since $n\\ge2$, this sum is bounded by $(f(k)+1)n^c$. It imposes a fixed degree, whereas XP allows the degree to vary with $k$."
+        },
+        {
+          "id": "eventual-polynomial",
+          "text": "One deterministic decider runs in at most $f(k)n^c$ steps whenever $n\\ge g(k)$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "This imposes a common degree for all sufficiently large input lengths on each slice. XP permits the degree itself to grow with the parameter."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+          "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+        },
+        {
+          "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+          "url": "https://www.mdpi.com/1999-4893/12/9/188"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-12-xp-name",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $L$ be a parameterized decision problem with instances $(x,k)$, where $x$ is a binary string, $k$ is a nonnegative integer, and $n$ is the total encoded length, taken to be at least $2$. A deterministic decider runs in at most $n^{k+2}$ steps on every instance. What does this bound by itself establish?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$L$ is in $\\mathrm{XP}$. The bound leaves FPT membership unresolved.",
+          "correct": true,
+          "explanation": "The bound is polynomial for each fixed $k$ and the exponent is a computable function of $k$. It supplies no fixed-degree analysis, and $L$ could have a faster algorithm."
+        },
+        {
+          "id": "fpt-by-fixing",
+          "text": "$L$ is in $\\mathrm{FPT}$ because $k$ is a constant on each slice.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "FPT needs a fixed exponent shared by all slices. A separate constant exponent on each slice is allowed in XP."
+        },
+        {
+          "id": "p-total-length",
+          "text": "$L$ is in $\\mathrm{P}$ because $k+2$ is part of the input.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "A number supplied by the input can vary across instances. A polynomial-time bound in the total length needs a single fixed degree."
+        },
+        {
+          "id": "no-xp",
+          "text": "$L$ is outside $\\mathrm{XP}$ because its exponent depends on the input.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "XP allows the chosen parameter to control the exponent. The given upper bound establishes XP membership."
+        },
+        {
+          "id": "excludes-fpt",
+          "text": "$L$ is in $\\mathrm{XP}\\setminus\\mathrm{FPT}$ because the exponent grows with $k$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "An upper bound on one decider cannot exclude better running times for it or for other deciders. To rule out FPT membership would require a lower bound for the problem."
+        },
+        {
+          "id": "nonuniform-only",
+          "text": "Only the pointwise polynomial-slice condition follows because the exponent varies with $k$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The same decider handles every $k$, and the exponent $k+2$ is computable. These are precisely the uniformity features needed for XP."
+        },
+        {
+          "id": "w1-hard",
+          "text": "$L$ is $\\mathrm{W[1]}$-hard because the parameter appears in the exponent.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A running-time upper bound gives no reductions from hard problems. Even an easy problem can be solved by an algorithm with this upper bound."
+        },
+        {
+          "id": "xp-complete",
+          "text": "$L$ is $\\mathrm{XP}$-complete because the exponent is unbounded.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "XP membership follows, but XP-hardness would require reductions to $L$ from all problems in XP."
+        },
+        {
+          "id": "no-computable-exponent",
+          "text": "$L$ is in $\\mathrm{XP}$ only if the exponent is bounded by an absolute constant.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A uniform XP bound needs a computable parameter-dependent degree. The function taking $k$ to $k+2$ meets that requirement."
+        },
+        {
+          "id": "runtime-lower-bound",
+          "text": "$L$ is in $\\mathrm{XP}$ and every deterministic decider needs at least $n^{k+2}$ steps.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The given inequality only bounds one decider from above. It cannot certify any lower bound, even for that decider."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+          "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-11-xp-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-13-uniform-slices",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $H$ be an undecidable set of nonnegative integers. For binary strings $x$ and nonnegative integers $k$, define $(x,k)\\in L$ exactly when $k\\in H$. Use uniform $\\mathrm{XP}$, which requires one deterministic decider with a computable slice-wise polynomial bound. Which statement about $L$ is true?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "Each fixed-$k$ slice is in $\\mathrm{P}$, but $L$ is outside uniform $\\mathrm{XP}$.",
+          "correct": true,
+          "explanation": "Each slice consists of all binary strings or none of them, so it has a constant-time decider. Running a uniform decider on the empty string paired with $k$ would decide membership in $H$."
+        },
+        {
+          "id": "ignoring-x",
+          "text": "$L$ is in uniform $\\mathrm{XP}$ because a decider can ignore $x$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Ignoring the string leaves the undecidable task of determining from the input $k$ whether $k\\in H$."
+        },
+        {
+          "id": "undecidable-slice",
+          "text": "Some fixed-$k$ slice is undecidable because $H$ is undecidable.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "After fixing $k$, the slice has a constant answer. Undecidability concerns choosing the answer as $k$ varies."
+        },
+        {
+          "id": "empty-input",
+          "text": "Restricting $x$ to the empty string makes the remaining problem decidable.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "For that fixed string, varying $k$ still asks exactly whether $k\\in H$."
+        },
+        {
+          "id": "finite-machine-set",
+          "text": "Two possible slice deciders suffice to make $L$ uniform: accept and reject.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A uniform algorithm must also compute which decider to use. That selection would decide $H$."
+        },
+        {
+          "id": "higher-degree",
+          "text": "Allowing the degree of the bound to grow with $k$ makes $L$ decidable in uniform $\\mathrm{XP}$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Changing a time bound does not supply a decider. No terminating algorithm determines membership in $L$ across all parameter values."
+        },
+        {
+          "id": "only-yes-slices",
+          "text": "The slices with $k\\in H$ are in $\\mathrm{P}$. Those with $k\\notin H$ are undecidable.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A slice with $k\\notin H$ is empty, which a machine can decide by always rejecting."
+        },
+        {
+          "id": "uniform-from-same-runtime",
+          "text": "The slice deciders have a common constant time bound, so their existence proves $L\\in\\mathrm{FPT}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The same running-time bound does not give a procedure for selecting the correct machine. FPT requires one decider for arbitrary $k$."
+        },
+        {
+          "id": "uniform-complement",
+          "text": "The complement of $L$ is in uniform $\\mathrm{XP}$ because rejecting always works on the empty slices of $L$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The empty slices of $L$ are full in its complement. More generally, flipping a uniform decider for the complement would decide $L$."
+        },
+        {
+          "id": "advice-computable",
+          "text": "A single computable advice bit for each $k$ gives a uniform constant-answer decider for $L$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Such a bit could encode whether $k\\in H$, but producing that bit from $k$ is exactly the undecidable task."
+        }
+      ],
+      "sources": [
+        {
+          "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+          "url": "https://www.mdpi.com/1999-4893/12/9/188"
+        },
+        {
+          "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+          "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-11-xp-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-14-running-time-classification",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "For independent integers $n\\ge2$ (input length) and $k\\ge0$ (parameter), which statement about the time bound $n^2(\\log_2 n)^k$ is true? A fixed-parameter bound has the form $h(k)n^c$ with a computable function $h$ from nonnegative to positive integers and a fixed positive integer $c$.",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "It has a fixed-parameter bound since $(\\log_2 n)^k\\le 2^k k!\\,n$.",
+          "correct": true,
+          "explanation": "For $t=\\ln n$, the exponential series gives $t^k/k!\\le e^t=n$. Also $1/\\ln 2<2$. The full bound is therefore at most $2^k k!\\,n^3$."
+        },
+        {
+          "id": "log-independent",
+          "text": "The bound is at most $n^2$ because $\\log_2 n$ grows slower than $n$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "For $n>2$ and $k>0$, the logarithmic factor is greater than $1$. Slow growth does not allow eliminating the factor."
+        },
+        {
+          "id": "log-exceeds-poly",
+          "text": "The bound grows faster than every polynomial in $n$ for each fixed $k>0$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "For fixed $k$, the logarithmic factor grows more slowly than a single power of $n$. The factor multiplying $n^3$ can be chosen to depend only on $k$."
+        },
+        {
+          "id": "only-xp",
+          "text": "It admits an XP bound, but no fixed-parameter bound, because the parameter appears as an exponent.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The exponent is applied to a logarithm. Its whole contribution can be bounded by a parameter-only factor times $n$."
+        },
+        {
+          "id": "no-prefactor-needed",
+          "text": "The bound is at most $n^3$ for all $k$ because $\\log_2 n\\le n$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The inequality for a single factor cannot bound all $k$ factors by one copy of $n$. For example, at $n=k=4$, the logarithmic factor is $2^4$, which exceeds $n$."
+        },
+        {
+          "id": "fixed-degree-two",
+          "text": "It admits a bound $h(k)n^2$ because the logarithmic factor is subpolynomial in $n$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "At $k=1$ the ratio to $n^2$ is $\\log_2 n$, which grows without bound. An additional power of $n$ can absorb it."
+        },
+        {
+          "id": "requires-parameter-cap",
+          "text": "It admits a fixed-parameter bound only if $k$ is capped by a universal constant.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "There is a separate computable multiplier $2^k k!$ for each $k$, so a uniform degree of $3$ works without capping $k$."
+        },
+        {
+          "id": "starts-at-threshold",
+          "text": "It can be bounded by $n^3$ for sufficiently large $n$ at each $k$, which shows that $n^3$ alone bounds it uniformly.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The threshold can grow with $k$. A bound meant for all $k$ and $n$ must account for the parameter dependence near and below that threshold."
+        },
+        {
+          "id": "factorial-forbidden",
+          "text": "The factorial factor needed to absorb the logarithm is too large for a fixed-parameter bound.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A factorial is computable and depends only on $k$. The definition permits it."
+        },
+        {
+          "id": "noncomputable-factors",
+          "text": "A fixed degree can work only with noncomputable multipliers because the input length is unbounded.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The exponential series supplies the explicit computable multiplier $2^k k!$. Unbounded input length is absorbed by the fixed degree."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+          "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-09-fpt-definition",
+        "complexity-classes-11-xp-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-15-w1-completeness",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $k$-Clique ask whether a finite simple undirected graph contains a clique of size $k$, with nonnegative $k$ as the parameter. The problem is $\\mathrm{W[1]}$-complete under FPT many-one reductions. What would follow from a deterministic FPT decider for this problem?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "Every problem in $\\mathrm{W[1]}$ would be in $\\mathrm{FPT}$.",
+          "correct": true,
+          "explanation": "By hardness, every problem in W[1] reduces to $k$-Clique in FPT time with a target parameter bounded in terms of the source parameter. Composing with an FPT decider gives an FPT algorithm for each source problem."
+        },
+        {
+          "id": "no-transfer",
+          "text": "The only algorithmic conclusion would concern $k$-Clique itself.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The same reductions also transfer algorithms from the target of the reductions back to their sources."
+        },
+        {
+          "id": "already-impossible",
+          "text": "Such a decider would contradict the proven separation of $\\mathrm{FPT}$ and $\\mathrm{W[1]}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "That separation is an open conjecture. The proposed decider would yield the equality of the two classes."
+        },
+        {
+          "id": "classical-poly",
+          "text": "Classical Clique would be in $\\mathrm{P}$ by running the same decider unchanged.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The FPT prefactor may grow arbitrarily with $k$. When $k$ is part of the classical input, the running time need not be polynomial in the total length."
+        },
+        {
+          "id": "reverse-reduction",
+          "text": "FPT membership would transfer only to problems to which $k$-Clique itself reduces.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A decider for the target of a reduction helps decide the source. W[1]-hardness supplies reductions into $k$-Clique."
+        },
+        {
+          "id": "parameter-equality",
+          "text": "FPT membership would transfer only when a reduction leaves the parameter exactly unchanged.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A computable bound on the new parameter in terms of the old one suffices. Equality of parameters is unnecessary."
+        },
+        {
+          "id": "xp-collapse",
+          "text": "Every problem in $\\mathrm{XP}$ would become fixed-parameter tractable.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The reductions supplied by W[1]-hardness cover W[1]. In fact, FPT is strictly contained in uniform XP by a time hierarchy argument."
+        },
+        {
+          "id": "one-source",
+          "text": "At most one additional $\\mathrm{W[1]}$ problem would inherit the algorithm, since each reduction has a different time bound.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "FPT is a statement about one problem at a time. Each source reduction may use its own computable multiplier and fixed exponent."
+        },
+        {
+          "id": "hardness-lost",
+          "text": "$k$-Clique would cease to be $\\mathrm{W[1]}$-hard once an FPT decider existed.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Hardness is about the existence of reductions. Finding a faster algorithm would preserve those reductions and give faster algorithms for their sources."
+        },
+        {
+          "id": "only-slices",
+          "text": "For the other $\\mathrm{W[1]}$ problems, the composition would give only isolated polynomial-time slice deciders.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Both the reduction and the target decider work uniformly on all parameter values. Their composition preserves that uniformity as well as an FPT bound."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cai, Chen, Downey and Fellows — Advice Classes of Parameterized Tractability, §1",
+          "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/advice.pdf"
+        },
+        {
+          "title": "Martin Koutecký — Parameterized Algorithms, Lecture 2 (parameterized reductions)",
+          "url": "https://iuuk.mff.cuni.cz/~koutecky/paralg2627-graph/lecture-2-proving-the-hard-side.html"
+        },
+        {
+          "title": "Downey and Fellows — Provable Intractability: The Class XP",
+          "url": "https://link.springer.com/chapter/10.1007/978-1-4471-5559-1_27"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-16-fpt-reduction"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-16-fpt-reduction",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let a deterministic many-one map between parameterized decision problems send every $(x,k)$ to $(y,k')$ with the same yes/no answer, where $x,y$ are binary strings and $k,k'$ are nonnegative integers. Let $n$ be the total source input length, taken to be at least $2$, and $T$ the map's running time in steps. Which bounds suffice to make it an FPT reduction?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$T\\le2^{k^2}n^3$ and the binary encoding of $k'$ has at most $k+4$ bits.",
+          "correct": true,
+          "explanation": "The time has a fixed exponent of $n$. The bit bound implies $k'<2^{k+4}$, a computable bound that depends on the source parameter alone."
+        },
+        {
+          "id": "parameter-by-length",
+          "text": "$T\\le n^3$ and $k'\\le n$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "A polynomial-time map can increase the output parameter with the input length even when $k$ is fixed. The parameter needs a bound in terms of $k$ alone."
+        },
+        {
+          "id": "xp-time",
+          "text": "$T\\le n^{k+2}$ and $k'\\le k+4$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The parameter bound is sufficient. The time bound has a degree that grows with $k$, so it certifies only XP running time."
+        },
+        {
+          "id": "exp-time",
+          "text": "$T\\le2^n(k+1)^3$ and $k'\\le k$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The target parameter is controlled, but the stated time can be exponential on a single fixed-$k$ slice."
+        },
+        {
+          "id": "log-length-parameter",
+          "text": "$T\\le2^kn^3$ and $k'\\le k+\\lfloor\\log_2 n\\rfloor$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Even logarithmic growth of $k'$ with $n$ can make $k'$ unbounded while $k$ stays fixed."
+        },
+        {
+          "id": "multiplicative-parameter",
+          "text": "$T\\le2^kn^3$ and $k'\\le 2^k n$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The time is of FPT form, but the bound on $k'$ still grows with unrestricted input length at each fixed $k$."
+        },
+        {
+          "id": "quasipolynomial-time",
+          "text": "$T\\le n^{\\log_2 n}$ and $k'\\le 2^k$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The parameter bound suffices, but the time bound can grow faster than any fixed power of $n$ even with $k$ fixed."
+        },
+        {
+          "id": "log-bits",
+          "text": "$T\\le2^kn^3$ and the binary encoding of $k'$ has at most $k+\\lceil\\log_2 n\\rceil$ bits.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A bit bound that grows with $n$ does not give a bound depending only on $k$. At fixed $k$, it can still allow arbitrarily large target parameters."
+        },
+        {
+          "id": "output-data-only",
+          "text": "$T\\le2^kn^3$ and the length of $y$ is at most $2^k$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The target parameter is $k'$, not the length of $y$. Bounding the data string leaves $k'$ uncontrolled."
+        },
+        {
+          "id": "actual-parameter-computable",
+          "text": "$T\\le2^kn^3$ and $k'$ can be computed from the whole source input $(x,k)$ in polynomial time.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Computing $k'$ efficiently does not bound its value in terms of $k$. For example, computing and outputting $n$ can still make $k'$ unbounded on a fixed slice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+          "url": "https://www.mdpi.com/1999-4893/12/9/188"
+        },
+        {
+          "title": "Martin Koutecký — Parameterized Algorithms, Lecture 2 (parameterized reductions)",
+          "url": "https://iuuk.mff.cuni.cz/~koutecky/paralg2627-graph/lecture-2-proving-the-hard-side.html"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-09-fpt-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-17-classical-inclusions",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prerequisites": [
+        "complexity-classes-07-pspace-definition",
+        "complexity-classes-08-exp-definition"
+      ],
+      "prompt": "Which strict inclusion of standard complexity classes is a theorem for decision languages over a binary alphabet?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$\\mathrm{P}\\subsetneq\\mathrm{EXP}$",
+          "correct": true,
+          "explanation": "By the deterministic time hierarchy theorem, some languages decidable in exponential time require more than any polynomial time bound."
+        },
+        {
+          "id": "p-np",
+          "text": "$\\mathrm{P}\\subsetneq\\mathrm{NP}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "A deterministic polynomial-time decider gives an $\\mathrm{NP}$ verifier that can ignore its certificate. Whether the inclusion is strict is open."
+        },
+        {
+          "id": "np-pspace",
+          "text": "$\\mathrm{NP}\\subsetneq\\mathrm{PSPACE}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Searching all polynomial-length certificates while reusing space gives the inclusion. Its strictness is open."
+        },
+        {
+          "id": "pspace-exp",
+          "text": "$\\mathrm{PSPACE}\\subsetneq\\mathrm{EXP}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "A halting polynomial-space machine can visit at most exponentially many configurations. This gives containment, whose strictness is open."
+        },
+        {
+          "id": "p-conp",
+          "text": "$\\mathrm{P}\\subsetneq\\mathrm{coNP}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "$\\mathrm{P}$ is closed under complement, so this strictness claim is equivalent to $\\mathrm{P}\\ne\\mathrm{NP}$."
+        },
+        {
+          "id": "p-pspace",
+          "text": "$\\mathrm{P}\\subsetneq\\mathrm{PSPACE}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Polynomial time uses at most polynomial space. The space hierarchy theorem separates space bounds and does not settle this time-versus-space comparison."
+        },
+        {
+          "id": "conp-pspace",
+          "text": "$\\mathrm{coNP}\\subsetneq\\mathrm{PSPACE}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "$\\mathrm{PSPACE}$ is closed under complement, so strictness here is equivalent to strictness of $\\mathrm{NP}\\subseteq\\mathrm{PSPACE}$, which remains open."
+        },
+        {
+          "id": "np-exp",
+          "text": "$\\mathrm{NP}\\subsetneq\\mathrm{EXP}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Enumerating certificates proves inclusion. The deterministic time hierarchy separates deterministic budgets, so it leaves this comparison open."
+        },
+        {
+          "id": "conp-exp",
+          "text": "$\\mathrm{coNP}\\subsetneq\\mathrm{EXP}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$\\mathrm{EXP}$ is closed under complement. This strictness claim is equivalent to the open strictness claim for $\\mathrm{NP}\\subseteq\\mathrm{EXP}$."
+        },
+        {
+          "id": "np-conp",
+          "text": "$\\mathrm{NP}\\subsetneq\\mathrm{coNP}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Complementing all languages in the asserted inclusion would give the reverse inclusion, so this containment cannot be strict."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Eric Blais, Models of Computation: Space Complexity",
+          "url": "https://cs.uwaterloo.ca/~eblais/cs365/w26/space"
+        },
+        {
+          "title": "MIT 6.006, Lecture 23: Computational Complexity",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/216b0252d29c797488da497a761716a4_MIT6_006F11_lec23.pdf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-18-np-co-np-completeness",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prerequisites": [
+        "complexity-classes-03-np-definition",
+        "complexity-classes-05-conp-definition"
+      ],
+      "prompt": "Let $B$ be an $\\mathrm{NP}$-complete decision language under polynomial-time many-one reductions. Suppose $B\\in\\mathrm{coNP}$. What establishes $\\mathrm{NP}=\\mathrm{coNP}$? All languages use the same binary alphabet, and $\\overline L$ denotes the complement of any language $L$.",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "For every $A\\in\\mathrm{NP}$, the reduction from $A$ to $B$ also reduces $\\overline A$ to $\\overline B\\in\\mathrm{NP}$.",
+          "correct": true,
+          "explanation": "The same map preserves membership when both sides are complemented. Since $\\mathrm{NP}$ is closed downward under these reductions, $\\overline A\\in\\mathrm{NP}$ and $A\\in\\mathrm{coNP}$. Taking complements gives the reverse inclusion."
+        },
+        {
+          "id": "decision-from-existence",
+          "text": "Two polynomial-time certificate verifiers for $B$, one for each answer, give a deterministic polynomial-time decider for $B$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The verifiers can check supplied certificates. Finding one can still take exponential time."
+        },
+        {
+          "id": "some-satisfying",
+          "text": "For every $A\\in\\mathrm{NP}$, the reduction from $A$ to $B$ also reduces $A$ to $\\overline B$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Complementing only the target flips yes and no. The same map gives a reduction when both sides are complemented."
+        },
+        {
+          "id": "class-disjoint",
+          "text": "$B\\in\\mathrm{coNP}$ rules out $B\\in\\mathrm{NP}$, so the two class names must denote the same class.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The classes can overlap. Every language in $\\mathrm{P}$ already belongs to both."
+        },
+        {
+          "id": "reversed-hardness",
+          "text": "Completeness of $B$ gives a reduction from $B$ to every $A\\in\\mathrm{NP}$, so membership in $\\mathrm{coNP}$ transfers.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Completeness guarantees a map from $A$ to $B$. Class membership transfers from the target of such a reduction to its source."
+        },
+        {
+          "id": "intersect-suffices",
+          "text": "A language in $\\mathrm{NP}\\cap\\mathrm{coNP}$ is enough to prove the classes equal, even without any hardness assumption.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Every language in $\\mathrm{P}$ lies in the intersection. Hardness is what lets us reason about arbitrary languages in $\\mathrm{NP}$."
+        },
+        {
+          "id": "reverse-map",
+          "text": "For every $A\\in\\mathrm{NP}$, the reduction from $A$ to $B$ can be inverted in polynomial time, so $B$ can use the verifier for $A$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A many-one reduction need not be injective, let alone have an efficient inverse."
+        },
+        {
+          "id": "one-sided-map",
+          "text": "A polynomial-time map that sends yes-instances to yes-instances transfers $\\mathrm{NP}$ membership from target to source, even if it sends no-instances to yes-instances too.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A certificate for the image could then be accepted on a no-instance of the original language. A many-one reduction must preserve both yes and no."
+        },
+        {
+          "id": "oracle-without-premise",
+          "text": "Since $B\\in\\mathrm{coNP}$, a polynomial-time decider for $\\overline B$ can answer every query about $B$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$B\\in\\mathrm{coNP}$ gives $\\overline B\\in\\mathrm{NP}$. It supplies a certificate verifier for $\\overline B$ and gives no deterministic polynomial-time decider."
+        },
+        {
+          "id": "hardness-upward",
+          "text": "Downward closure of $\\mathrm{NP}$ means that, if $\\overline B\\in\\mathrm{NP}$, every language to which $\\overline B$ reduces is also in $\\mathrm{NP}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Downward closure runs from the target to the source. It cannot transfer membership from $\\overline B$ to a harder target."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Yuh-Dauh Lyuu, Computational Complexity: 3-coloring and the relationship between NP and coNP",
+          "url": "https://www.csie.ntu.edu.tw/~lyuu/complexity/2006/20061101.pdf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-19-clique-classical-parameterized",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prerequisites": [
+        "complexity-classes-03-np-definition",
+        "complexity-classes-15-w1-completeness"
+      ],
+      "prompt": "The input for CLIQUE is an adjacency matrix of a finite simple undirected graph and a positive integer $k$. The task is to decide whether some $k$ distinct vertices are pairwise adjacent. Which classification is established for the classical language and for the problem parameterized by $k$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, $\\mathrm{W[1]}$-complete and in $\\mathrm{XP}$.",
+          "correct": true,
+          "explanation": "A list of $k$ vertices is a polynomially checkable certificate, and a reduction from SAT gives classical hardness. In the $\\mathrm{XP}$ algorithm, reject if $k$ exceeds the vertex count, then enumerate $k$-vertex subsets. $\\mathrm{W[1]}$-completeness does not rule out that bound."
+        },
+        {
+          "id": "np-fpt",
+          "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, the enumeration algorithm is $\\mathrm{FPT}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The polynomial degree of enumeration grows with $k$. This algorithm establishes $\\mathrm{XP}$ membership."
+        },
+        {
+          "id": "outside-xp",
+          "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, it is outside $\\mathrm{XP}$ unless $\\mathrm{P}=\\mathrm{NP}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "For each fixed $k$, enumeration is polynomial in the graph size. One uniform enumeration algorithm establishes $\\mathrm{XP}$ unconditionally."
+        },
+        {
+          "id": "all-slices-hard",
+          "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, the same hardness proof establishes $\\mathrm{NP}$-hardness for every fixed-$k$ slice.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The classical reduction uses an output $k$ that grows with the input. Every fixed-$k$ slice is in $\\mathrm{P}$ by enumeration, so proving any such slice $\\mathrm{NP}$-hard would require $\\mathrm{P}=\\mathrm{NP}$."
+        },
+        {
+          "id": "slices-to-p",
+          "text": "Classically in $\\mathrm{P}$ by enumerating the $k$-vertex subsets. With parameter $k$, in $\\mathrm{XP}$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Classical polynomial time requires a single constant degree even as $k$ grows. Enumeration supplies a degree that depends on the input value $k$."
+        },
+        {
+          "id": "w1-exclusion",
+          "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, $\\mathrm{W[1]}$-completeness rules out $\\mathrm{XP}$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "$\\mathrm{W[1]}$ is contained in $\\mathrm{XP}$. For $\\mathrm{W[1]}$-hard problems, it is the existence of an $\\mathrm{FPT}$ algorithm that would imply the conjectured separation fails."
+        },
+        {
+          "id": "complement-confusion",
+          "text": "Classically $\\mathrm{coNP}$-complete by checking a proposed clique. With parameter $k$, $\\mathrm{W[1]}$-complete.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A proposed clique certifies a yes-instance of CLIQUE. That check supports $\\mathrm{NP}$ membership. The complementary language is $\\mathrm{coNP}$-complete."
+        },
+        {
+          "id": "p-np-gives-hardness",
+          "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, the $\\mathrm{W[1]}$-hardness proof needs $\\mathrm{P}\\ne\\mathrm{NP}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The reductions that prove $\\mathrm{W[1]}$-hardness are unconditional. Inferring that no $\\mathrm{FPT}$ algorithm exists requires a class separation."
+        },
+        {
+          "id": "w1-gives-separation",
+          "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, its $\\mathrm{W[1]}$-completeness proves $\\mathrm{FPT}\\ne\\mathrm{W[1]}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Completeness implies that an $\\mathrm{FPT}$ algorithm for CLIQUE would put all of $\\mathrm{W[1]}$ in $\\mathrm{FPT}$. It leaves the existence of that algorithm open."
+        },
+        {
+          "id": "xp-reduction",
+          "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, the stated $\\mathrm{W[1]}$ classification uses arbitrary $\\mathrm{XP}$-time reductions.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "$\\mathrm{W[1]}$-completeness uses $\\mathrm{FPT}$ many-one reductions with a computable bound on the output parameter. Allowing an exponent that grows with the parameter would weaken the running-time requirement."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Richard Karp, Reducibility Among Combinatorial Problems: CLIQUE",
+          "url": "https://www2.seas.gwu.edu/~simhaweb/champalg/tsp/papers/KarpOriginal.pdf"
+        },
+        {
+          "title": "Cygan et al., Parameterized Algorithms, Chapter 13: Fixed-parameter intractability",
+          "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-20-para-np-hard-slice",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prerequisites": [
+        "complexity-classes-11-xp-definition",
+        "complexity-classes-03-np-definition"
+      ],
+      "prompt": "Let $G$ be a finite simple undirected graph given by its adjacency matrix, and let $k$ be a positive integer. The problem asks whether $G$ can be colored with at most $k$ colors so adjacent vertices have different colors. Why would an $\\mathrm{XP}$ algorithm parameterized by $k$ imply $\\mathrm{P}=\\mathrm{NP}$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "At $k=3$, the $\\mathrm{XP}$ bound is polynomial in input length and the restricted problem is $\\mathrm{NP}$-complete.",
+          "correct": true,
+          "explanation": "Fixing the parameter makes both the multiplicative factor and the exponent constants. An $\\mathrm{NP}$-hard fixed slice makes the parameterized problem para-NP-hard. An $\\mathrm{XP}$ algorithm would solve that slice in polynomial time."
+        },
+        {
+          "id": "varying-slices",
+          "text": "An $\\mathrm{XP}$ bound is polynomial in the entire input length with one constant degree for all values of $k$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The exponent of an $\\mathrm{XP}$ bound is allowed to grow with $k$. Fixing $k$ makes it constant."
+        },
+        {
+          "id": "two-colors-hard",
+          "text": "At $k=2$, the restricted problem is $\\mathrm{NP}$-complete, and an $\\mathrm{XP}$ algorithm would solve it in polynomial time.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Two-colorability is polynomial-time decidable by testing bipartiteness. Hardness for two colors would already imply the equality you are trying to derive."
+        },
+        {
+          "id": "constant-graph",
+          "text": "At $k=3$, the graph has at most three vertices, so it can be solved in constant time.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Three colors can be reused on arbitrarily large graphs. The number of vertices is unbounded on this slice."
+        },
+        {
+          "id": "enumerate-assignments",
+          "text": "With $k$ fixed, enumerating all color assignments takes time polynomial in the graph size.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "For $k=3$, a graph with $m$ vertices has $3^m$ assignments of colors to vertices. Fixing the base leaves exponential growth in $m$."
+        },
+        {
+          "id": "certificate-lower-bound",
+          "text": "A proposed coloring can be checked in polynomial time, which already proves hardness of each fixed-$k$ slice.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Checking a coloring gives an $\\mathrm{NP}$ upper bound. Hardness requires a reduction, and the three-color slice has one."
+        },
+        {
+          "id": "constant-k-output",
+          "text": "The parameter $k$ must equal the smallest possible number of colors, so $k=3$ limits the input graphs to already verified yes-instances.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "$k$ is an input budget. For example, a complete graph on four vertices gives a no-instance with budget $3$."
+        },
+        {
+          "id": "hardness-of-union",
+          "text": "Classical $\\mathrm{NP}$-completeness of the unrestricted problem makes any $\\mathrm{XP}$ bound sufficient to decide it in classical polynomial time.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Classical hardness alone leaves open a polynomial bound for each fixed parameter. CLIQUE parameterized by the requested clique size has exactly this behavior."
+        },
+        {
+          "id": "forward-reduction",
+          "text": "Reducing the unrestricted problem to SAT transfers the $\\mathrm{XP}$ algorithm for Coloring to SAT.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "To transfer an algorithm for Coloring to SAT, reduce in the other direction. The fixed three-color problem is already $\\mathrm{NP}$-hard under those reductions."
+        },
+        {
+          "id": "minimize-parameter",
+          "text": "An $\\mathrm{XP}$ bound implies that every graph can be tested using the exponent for $k=3$, even when the input budget is larger.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The exponent at $k=3$ applies only to the three-color slice. That slice alone suffices because it is $\\mathrm{NP}$-complete."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Yuh-Dauh Lyuu, Computational Complexity: 3-coloring and the relationship between NP and coNP",
+          "url": "https://www.csie.ntu.edu.tw/~lyuu/complexity/2006/20061101.pdf"
+        },
+        {
+          "title": "Cygan et al., Parameterized Algorithms, Chapter 1: Vertex coloring",
+          "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-21-fpt-xp-strictness",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prerequisites": [
+        "complexity-classes-09-fpt-definition",
+        "complexity-classes-11-xp-definition"
+      ],
+      "prompt": "Use the standard uniform classes for parameterized decision problems. Which statement about the relationship between $\\mathrm{FPT}$ and $\\mathrm{XP}$ is established?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$\\mathrm{FPT}\\subsetneq\\mathrm{XP}$ is an unconditional theorem.",
+          "correct": true,
+          "explanation": "A fixed exponent is allowed in $\\mathrm{XP}$. Time-hierarchy diagonalization constructs an $\\mathrm{XP}$ problem whose slices require arbitrarily high polynomial degrees, ruling out any single $\\mathrm{FPT}$ exponent."
+        },
+        {
+          "id": "equal-slices",
+          "text": "$\\mathrm{FPT}=\\mathrm{XP}$ because both classes have polynomial-time algorithms on every fixed-parameter slice.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The slice observation leaves the degree unconstrained across slices. $\\mathrm{FPT}$ requires one degree that works for all parameter values."
+        },
+        {
+          "id": "reverse-inclusion",
+          "text": "$\\mathrm{XP}\\subsetneq\\mathrm{FPT}$ because the parameter is fixed on each slice.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "An $\\mathrm{FPT}$ algorithm is already an $\\mathrm{XP}$ algorithm, with a constant choice of exponent."
+        },
+        {
+          "id": "one-algorithm",
+          "text": "$\\mathrm{FPT}=\\mathrm{XP}$ because an $\\mathrm{XP}$ algorithm is one program for all parameter values.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "One program can still take polynomial time of different degrees on different slices. Uniformity and a uniform exponent are separate conditions."
+        },
+        {
+          "id": "requires-p-np",
+          "text": "$\\mathrm{FPT}\\subsetneq\\mathrm{XP}$ is known only assuming $\\mathrm{P}\\ne\\mathrm{NP}$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The diagonalization separates the two parameterized bounds without using any separation of classical nondeterministic time classes."
+        },
+        {
+          "id": "requires-w1",
+          "text": "$\\mathrm{FPT}\\subsetneq\\mathrm{XP}$ is known only assuming $\\mathrm{FPT}\\ne\\mathrm{W[1]}$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "That conjecture concerns an intermediate class. The endpoint separation is already known by diagonalization."
+        },
+        {
+          "id": "constant-k",
+          "text": "The separation means there is an $\\mathrm{XP}$ problem with a fixed slice outside $\\mathrm{P}$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Every fixed slice of an $\\mathrm{XP}$ problem is in $\\mathrm{P}$. A polynomial bound on each slice can still fail to yield a uniform $\\mathrm{FPT}$ bound."
+        },
+        {
+          "id": "clique-witness",
+          "text": "$\\mathrm{FPT}\\subsetneq\\mathrm{XP}$ is known because CLIQUE parameterized by the requested clique size has been proved to lie outside $\\mathrm{FPT}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "CLIQUE is $\\mathrm{W[1]}$-complete. Its absence from $\\mathrm{FPT}$ remains open, though the endpoint separation has an unconditional proof."
+        },
+        {
+          "id": "w1-forced-lower",
+          "text": "$\\mathrm{FPT}\\subsetneq\\mathrm{XP}$ forces $\\mathrm{FPT}\\subsetneq\\mathrm{W[1]}$ because $\\mathrm{W[1]}\\subseteq\\mathrm{XP}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The strict endpoint inclusion requires at least one adjacent inclusion in $\\mathrm{FPT}\\subseteq\\mathrm{W[1]}\\subseteq\\mathrm{XP}$ to be strict. It leaves open which one."
+        },
+        {
+          "id": "factor-absorbs-degree",
+          "text": "$\\mathrm{FPT}=\\mathrm{XP}$ because a computable factor depending on the parameter can always absorb the excess polynomial degree.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "On any fixed slice where the degree exceeds the proposed $\\mathrm{FPT}$ exponent, the ratio grows without bound with input length. A parameter-only factor is constant on that slice."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Stephan Kreutzer, Algorithmic Meta-Theorems, §2.4: Parameterized Complexity",
+          "url": "https://www.cs.ox.ac.uk/stephan.kreutzer/Publications/amt-survey.pdf"
+        }
       ]
     }
   ]

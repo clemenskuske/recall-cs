@@ -82,22 +82,36 @@ test('current topic replaces retired selections, while active choices and desele
 test('retired starter records stay in source and leave the downloadable curriculum',async()=>{
   const sourceTopics=JSON.parse(await readFile(new URL('../topics.json',import.meta.url),'utf8'));
   const retired=[];
-  const starterIds=['logic-basics','algorithms','data-structures','graph-theory','complexity'];
+  const retiredOnlyTopics=['algorithms','data-structures','graph-theory'];
+  const reusedTopics=['logic-basics','complexity'];
+  const starterIds=[...retiredOnlyTopics,...reusedTopics];
+  const complexityStarters=new Set([
+    'class-np.json','halting-problem.json','np-complete.json',
+    'p-subset-np.json','polynomial-input-length.json','reduction-direction.json',
+  ]);
   for(const topic of sourceTopics.filter(t=>starterIds.includes(t.id))){
     const dir=new URL(`../questions/${topic.id}/`,import.meta.url);
-    for(const file of await readdir(dir))if(file.endsWith('.json')&&(topic.id!=='logic-basics'||/^logic-(0[1-9]|1[0-4])-/.test(file)))retired.push(JSON.parse(await readFile(new URL(file,dir),'utf8')));
+    for(const file of await readdir(dir)){
+      if(!file.endsWith('.json'))continue;
+      if(topic.id==='logic-basics'&&!/^logic-(0[1-9]|1[0-4])-/.test(file))continue;
+      if(topic.id==='complexity'&&!complexityStarters.has(file))continue;
+      retired.push(JSON.parse(await readFile(new URL(file,dir),'utf8')));
+    }
   }
   assert.equal(retired.length,38);
   assert.ok(retired.every(q=>q.status==='retired'&&q.revision===2));
   assert.ok(bank.questions.every(q=>!retired.some(r=>r.id===q.id)));
-  assert.ok(bank.topics.every(t=>t.id==='logic-basics'||!starterIds.includes(t.id)));
-  const s=freshState();s.settings.selectedTopics=['logic-basics'];s.settings.newPerDay=30;
-  // Even previously learned and due starter cards must stay retired.
-  reviewQuestion(retired[0],s,retired[0].answers.find(a=>!a.correct),false,new Date('2026-11-01T00:00:00Z'));
-  const queue=queueFor(bank,s,new Date('2026-11-18T12:00:00Z'));
-  assert.ok([...queue.due,...queue.fresh].every(q=>q.status==='active'&&q.topic==='logic-basics'&&!retired.some(r=>r.id===q.id)));
-  assert.equal(queue.fresh.length+queue.locked.length,bank.questions.filter(q=>q.topic==='logic-basics').length);
-  assert.ok(queue.fresh.length>0);
+  assert.ok(bank.topics.every(t=>!retiredOnlyTopics.includes(t.id)));
+  for(const topic of reusedTopics){
+    const s=freshState();s.settings.selectedTopics=[topic];s.settings.newPerDay=30;
+    // Even previously learned and due starter cards must stay retired.
+    const starter=retired.find(q=>q.topic===topic);
+    reviewQuestion(starter,s,starter.answers.find(a=>!a.correct),false,new Date('2026-11-01T00:00:00Z'));
+    const queue=queueFor(bank,s,new Date('2026-11-18T12:00:00Z'));
+    assert.ok([...queue.due,...queue.fresh].every(q=>q.status==='active'&&q.topic===topic&&!retired.some(r=>r.id===q.id)));
+    assert.equal(queue.fresh.length+queue.locked.length,bank.questions.filter(q=>q.topic===topic).length);
+    assert.ok(queue.fresh.length>0);
+  }
 });
 test('missed and guessed cards return after one minute, never immediately',()=>{
   for(const guessed of [false,true]){

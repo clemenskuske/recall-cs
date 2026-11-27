@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-10-fpt-name",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L$ be a parameterized decision problem with instances $(x,k)$, where $x$ is a binary string, $k$ is a nonnegative integer, and $n$ is the total encoded length, taken to be at least $2$. One deterministic decider runs in at most $2^{2^k}+kn^3$ steps on every instance. What can you conclude from this bound alone?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$L$ is in $\\mathrm{FPT}$ because the two terms fit a single computable prefactor and one fixed input exponent.",
+      "correct": true,
+      "explanation": "Since $n\\ge2$, the bound is at most $(2^{2^k}+k)n^3$. The prefactor depends only on $k$ and the exponent is always $3$."
+    },
+    {
+      "id": "ordinary-polynomial",
+      "text": "$L$ is in $\\mathrm{P}$ because the input-length term is cubic.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The first term also depends on the input through $k$. The stated bound can grow faster than a polynomial in the total length."
+    },
+    {
+      "id": "too-fast-in-parameter",
+      "text": "$L$ is outside $\\mathrm{FPT}$ because the parameter term is doubly exponential.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "FPT allows any computable prefactor of the parameter. In addition, an upper bound cannot rule out a faster decider."
+    },
+    {
+      "id": "sum-forbidden",
+      "text": "$L$ is in $\\mathrm{XP}$ but the bound fails to establish $\\mathrm{FPT}$ because it is a sum.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Multiplying the first summand by $n^3\\ge1$ yields a bound of the required FPT form."
+    },
+    {
+      "id": "coefficient-forbidden",
+      "text": "$L$ is in $\\mathrm{XP}$ but the bound fails to establish $\\mathrm{FPT}$ because $k$ multiplies $n^3$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The multiplier can depend on $k$. Only the exponent of $n$ must be independent of $k$."
+    },
+    {
+      "id": "growth-condition",
+      "text": "$L$ is in $\\mathrm{FPT}$ only if the inputs satisfy $k\\le\\log_2 n$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The FPT bound separates parameter dependence from input-size dependence for all valid parameter values. It needs no logarithmic restriction on $k$."
+    },
+    {
+      "id": "fixed-slices-only",
+      "text": "The bound supplies polynomial time on individual slices but gives no uniform guarantee.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The same decider works across all parameter values. Its upper bound also uses a single computable formula."
+    },
+    {
+      "id": "unknown-multiplier",
+      "text": "$L$ is in $\\mathrm{XP}$ but FPT membership requires knowing whether a parameter-only factor is computable.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The explicit factor $2^{2^k}+k$ is computable. How long it takes to evaluate is irrelevant to its use as an upper bound here."
+    },
+    {
+      "id": "xp-excluded",
+      "text": "$L$ is in $\\mathrm{FPT}$ and outside $\\mathrm{XP}$ because the exponent is fixed.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "XP allows a parameter-dependent exponent and allows it to be constant. Every FPT bound is an XP bound."
+    },
+    {
+      "id": "separate-machine",
+      "text": "$L$ is in $\\mathrm{FPT}$ only if there is another decider that takes $k$ as a separate, fixed input.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The decider already handles $(x,k)$ uniformly. The bound only separates how $k$ and $n$ contribute to its running time."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+      "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-09-fpt-definition"
+  ]
+}

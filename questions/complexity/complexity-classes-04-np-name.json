@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-04-np-name",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L\\subseteq\\{0,1\\}^*$. A nondeterministic Turing machine halts on every branch in time polynomial in input length. It accepts a string as a member of $L$ iff at least one branch accepts. Which class is defined by this machine rule?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$\\mathsf{NP}$",
+      "correct": true,
+      "explanation": "The choices on an accepting branch can be a polynomial-length certificate. A deterministic verifier checks whether those choices produce acceptance."
+    },
+    {
+      "id": "p",
+      "text": "$\\mathsf{P}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "$\\mathsf{P}$ uses deterministic polynomial time. This definition allows many possible branches."
+    },
+    {
+      "id": "pspace",
+      "text": "$\\mathsf{PSPACE}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "$\\mathsf{PSPACE}$ uses a polynomial work-space bound. The rule here bounds the length of every branch."
+    },
+    {
+      "id": "exp",
+      "text": "$\\mathsf{EXP}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "$\\mathsf{EXP}$ uses deterministic exponential time. Enumerating all of the branches can give that upper bound for these languages."
+    },
+    {
+      "id": "conp",
+      "text": "$\\mathsf{coNP}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The corresponding universal rule for $\\mathsf{coNP}$ accepts a string when every branch accepts."
+    },
+    {
+      "id": "rp",
+      "text": "$\\mathsf{RP}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "$\\mathsf{RP}$ needs acceptance probability bounded below by a positive constant on members. One accepting branch can have exponentially small probability."
+    },
+    {
+      "id": "nexp",
+      "text": "$\\mathsf{NEXP}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "$\\mathsf{NEXP}$ permits branch lengths exponential in a polynomial in the input length. The stated branch bound is polynomial."
+    },
+    {
+      "id": "up",
+      "text": "$\\mathsf{UP}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$\\mathsf{UP}$ requires at most one accepting branch per input. The rule here permits more."
+    },
+    {
+      "id": "pp",
+      "text": "$\\mathsf{PP}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$\\mathsf{PP}$ uses a probability strictly greater than one half under polynomial-time random choices. A single accepting branch need not reach that threshold."
+    },
+    {
+      "id": "nl",
+      "text": "$\\mathsf{NL}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$\\mathsf{NL}$ bounds nondeterministic work space logarithmically in input length. Polynomial-time branches can use more space."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arora and Barak — Computational Complexity: nondeterministic polynomial time, Theorem 2.6",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=58"
+    },
+    {
+      "title": "Arora and Barak — Computational Complexity: probabilistic computation",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=133"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-03-np-definition"
+  ]
+}

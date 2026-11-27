@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-18-np-co-np-completeness",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prerequisites": [
+    "complexity-classes-03-np-definition",
+    "complexity-classes-05-conp-definition"
+  ],
+  "prompt": "Let $B$ be an $\\mathrm{NP}$-complete decision language under polynomial-time many-one reductions. Suppose $B\\in\\mathrm{coNP}$. What establishes $\\mathrm{NP}=\\mathrm{coNP}$? All languages use the same binary alphabet, and $\\overline L$ denotes the complement of any language $L$.",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "For every $A\\in\\mathrm{NP}$, the reduction from $A$ to $B$ also reduces $\\overline A$ to $\\overline B\\in\\mathrm{NP}$.",
+      "correct": true,
+      "explanation": "The same map preserves membership when both sides are complemented. Since $\\mathrm{NP}$ is closed downward under these reductions, $\\overline A\\in\\mathrm{NP}$ and $A\\in\\mathrm{coNP}$. Taking complements gives the reverse inclusion."
+    },
+    {
+      "id": "decision-from-existence",
+      "text": "Two polynomial-time certificate verifiers for $B$, one for each answer, give a deterministic polynomial-time decider for $B$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The verifiers can check supplied certificates. Finding one can still take exponential time."
+    },
+    {
+      "id": "some-satisfying",
+      "text": "For every $A\\in\\mathrm{NP}$, the reduction from $A$ to $B$ also reduces $A$ to $\\overline B$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Complementing only the target flips yes and no. The same map gives a reduction when both sides are complemented."
+    },
+    {
+      "id": "class-disjoint",
+      "text": "$B\\in\\mathrm{coNP}$ rules out $B\\in\\mathrm{NP}$, so the two class names must denote the same class.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The classes can overlap. Every language in $\\mathrm{P}$ already belongs to both."
+    },
+    {
+      "id": "reversed-hardness",
+      "text": "Completeness of $B$ gives a reduction from $B$ to every $A\\in\\mathrm{NP}$, so membership in $\\mathrm{coNP}$ transfers.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Completeness guarantees a map from $A$ to $B$. Class membership transfers from the target of such a reduction to its source."
+    },
+    {
+      "id": "intersect-suffices",
+      "text": "A language in $\\mathrm{NP}\\cap\\mathrm{coNP}$ is enough to prove the classes equal, even without any hardness assumption.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Every language in $\\mathrm{P}$ lies in the intersection. Hardness is what lets us reason about arbitrary languages in $\\mathrm{NP}$."
+    },
+    {
+      "id": "reverse-map",
+      "text": "For every $A\\in\\mathrm{NP}$, the reduction from $A$ to $B$ can be inverted in polynomial time, so $B$ can use the verifier for $A$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A many-one reduction need not be injective, let alone have an efficient inverse."
+    },
+    {
+      "id": "one-sided-map",
+      "text": "A polynomial-time map that sends yes-instances to yes-instances transfers $\\mathrm{NP}$ membership from target to source, even if it sends no-instances to yes-instances too.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A certificate for the image could then be accepted on a no-instance of the original language. A many-one reduction must preserve both yes and no."
+    },
+    {
+      "id": "oracle-without-premise",
+      "text": "Since $B\\in\\mathrm{coNP}$, a polynomial-time decider for $\\overline B$ can answer every query about $B$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$B\\in\\mathrm{coNP}$ gives $\\overline B\\in\\mathrm{NP}$. It supplies a certificate verifier for $\\overline B$ and gives no deterministic polynomial-time decider."
+    },
+    {
+      "id": "hardness-upward",
+      "text": "Downward closure of $\\mathrm{NP}$ means that, if $\\overline B\\in\\mathrm{NP}$, every language to which $\\overline B$ reduces is also in $\\mathrm{NP}$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Downward closure runs from the target to the source. It cannot transfer membership from $\\overline B$ to a harder target."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Yuh-Dauh Lyuu, Computational Complexity: 3-coloring and the relationship between NP and coNP",
+      "url": "https://www.csie.ntu.edu.tw/~lyuu/complexity/2006/20061101.pdf"
+    }
+  ]
+}

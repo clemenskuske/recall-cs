@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-02-p-name",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L\\subseteq\\{0,1\\}^*$. A single deterministic algorithm takes the unary string $1^n$ for any length $n\\ge 0$ and outputs, in polynomial time in $n$, an explicit $n$-input circuit over a fixed finite Boolean basis deciding $L$ on strings of length $n$. Which standard complexity class does this condition characterize?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$\\mathsf{P}$",
+      "correct": true,
+      "explanation": "Generate the circuit for the input length and evaluate it. Conversely, a polynomial-time computation can be unrolled into a circuit that is generated in polynomial time."
+    },
+    {
+      "id": "exp",
+      "text": "$\\mathsf{EXP}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "$\\mathsf{EXP}$ allows deterministic time exponential in a polynomial in the input length. Generation and evaluation here are both polynomial."
+    },
+    {
+      "id": "expspace",
+      "text": "$\\mathsf{EXPSPACE}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "$\\mathsf{EXPSPACE}$ bounds work space by an exponential of a polynomial. The explicit circuit procedure gives a polynomial time bound."
+    },
+    {
+      "id": "decidable",
+      "text": "Decidable languages",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Every language in this characterization is decidable. Some decidable languages require superpolynomial time."
+    },
+    {
+      "id": "np-complete",
+      "text": "$\\mathsf{NP}$-complete languages",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Uniform circuits impose no hardness condition. For example, the empty language has such circuits and receives no many-one reduction from a language with a member."
+    },
+    {
+      "id": "recognizable",
+      "text": "Turing-recognizable languages",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A recognizer may loop on nonmembers. The generated circuit returns a yes-or-no answer for every input."
+    },
+    {
+      "id": "regular",
+      "text": "Regular languages",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Regular languages are decidable by finite automata. The circuit condition also covers nonregular languages, such as strings of zeroes followed by an equal number of ones."
+    },
+    {
+      "id": "p-poly",
+      "text": "$\\mathsf{P}/\\mathsf{poly}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$\\mathsf{P}/\\mathsf{poly}$ requires only polynomial-size circuits. Here one algorithm must also generate their descriptions."
+    },
+    {
+      "id": "e",
+      "text": "$\\mathsf{E}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$\\mathsf{E}$ allows deterministic time $2^{O(n)}$ for input length $n$. The time hierarchy gives languages in $\\mathsf{E}$ outside $\\mathsf{P}$."
+    },
+    {
+      "id": "co-recognizable",
+      "text": "Co-Turing-recognizable languages",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A language is co-Turing-recognizable when its complement is Turing-recognizable. This can hold even when the language is undecidable."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arora and Barak — Computational Complexity: uniform Boolean circuits, Theorem 6.7",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=120"
+    },
+    {
+      "title": "Arora and Barak — Computational Complexity: deterministic time hierarchy",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=82"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-01-p-definition"
+  ]
+}

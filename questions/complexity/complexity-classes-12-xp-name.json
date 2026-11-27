@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-12-xp-name",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L$ be a parameterized decision problem with instances $(x,k)$, where $x$ is a binary string, $k$ is a nonnegative integer, and $n$ is the total encoded length, taken to be at least $2$. A deterministic decider runs in at most $n^{k+2}$ steps on every instance. What does this bound by itself establish?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$L$ is in $\\mathrm{XP}$. The bound leaves FPT membership unresolved.",
+      "correct": true,
+      "explanation": "The bound is polynomial for each fixed $k$ and the exponent is a computable function of $k$. It supplies no fixed-degree analysis, and $L$ could have a faster algorithm."
+    },
+    {
+      "id": "fpt-by-fixing",
+      "text": "$L$ is in $\\mathrm{FPT}$ because $k$ is a constant on each slice.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "FPT needs a fixed exponent shared by all slices. A separate constant exponent on each slice is allowed in XP."
+    },
+    {
+      "id": "p-total-length",
+      "text": "$L$ is in $\\mathrm{P}$ because $k+2$ is part of the input.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "A number supplied by the input can vary across instances. A polynomial-time bound in the total length needs a single fixed degree."
+    },
+    {
+      "id": "no-xp",
+      "text": "$L$ is outside $\\mathrm{XP}$ because its exponent depends on the input.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "XP allows the chosen parameter to control the exponent. The given upper bound establishes XP membership."
+    },
+    {
+      "id": "excludes-fpt",
+      "text": "$L$ is in $\\mathrm{XP}\\setminus\\mathrm{FPT}$ because the exponent grows with $k$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "An upper bound on one decider cannot exclude better running times for it or for other deciders. To rule out FPT membership would require a lower bound for the problem."
+    },
+    {
+      "id": "nonuniform-only",
+      "text": "Only the pointwise polynomial-slice condition follows because the exponent varies with $k$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The same decider handles every $k$, and the exponent $k+2$ is computable. These are precisely the uniformity features needed for XP."
+    },
+    {
+      "id": "w1-hard",
+      "text": "$L$ is $\\mathrm{W[1]}$-hard because the parameter appears in the exponent.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A running-time upper bound gives no reductions from hard problems. Even an easy problem can be solved by an algorithm with this upper bound."
+    },
+    {
+      "id": "xp-complete",
+      "text": "$L$ is $\\mathrm{XP}$-complete because the exponent is unbounded.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "XP membership follows, but XP-hardness would require reductions to $L$ from all problems in XP."
+    },
+    {
+      "id": "no-computable-exponent",
+      "text": "$L$ is in $\\mathrm{XP}$ only if the exponent is bounded by an absolute constant.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A uniform XP bound needs a computable parameter-dependent degree. The function taking $k$ to $k+2$ meets that requirement."
+    },
+    {
+      "id": "runtime-lower-bound",
+      "text": "$L$ is in $\\mathrm{XP}$ and every deterministic decider needs at least $n^{k+2}$ steps.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The given inequality only bounds one decider from above. It cannot certify any lower bound, even for that decider."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+      "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-11-xp-definition"
+  ]
+}

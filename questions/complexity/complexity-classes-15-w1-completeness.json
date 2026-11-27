@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-15-w1-completeness",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $k$-Clique ask whether a finite simple undirected graph contains a clique of size $k$, with nonnegative $k$ as the parameter. The problem is $\\mathrm{W[1]}$-complete under FPT many-one reductions. What would follow from a deterministic FPT decider for this problem?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "Every problem in $\\mathrm{W[1]}$ would be in $\\mathrm{FPT}$.",
+      "correct": true,
+      "explanation": "By hardness, every problem in W[1] reduces to $k$-Clique in FPT time with a target parameter bounded in terms of the source parameter. Composing with an FPT decider gives an FPT algorithm for each source problem."
+    },
+    {
+      "id": "no-transfer",
+      "text": "The only algorithmic conclusion would concern $k$-Clique itself.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The same reductions also transfer algorithms from the target of the reductions back to their sources."
+    },
+    {
+      "id": "already-impossible",
+      "text": "Such a decider would contradict the proven separation of $\\mathrm{FPT}$ and $\\mathrm{W[1]}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "That separation is an open conjecture. The proposed decider would yield the equality of the two classes."
+    },
+    {
+      "id": "classical-poly",
+      "text": "Classical Clique would be in $\\mathrm{P}$ by running the same decider unchanged.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The FPT prefactor may grow arbitrarily with $k$. When $k$ is part of the classical input, the running time need not be polynomial in the total length."
+    },
+    {
+      "id": "reverse-reduction",
+      "text": "FPT membership would transfer only to problems to which $k$-Clique itself reduces.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A decider for the target of a reduction helps decide the source. W[1]-hardness supplies reductions into $k$-Clique."
+    },
+    {
+      "id": "parameter-equality",
+      "text": "FPT membership would transfer only when a reduction leaves the parameter exactly unchanged.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A computable bound on the new parameter in terms of the old one suffices. Equality of parameters is unnecessary."
+    },
+    {
+      "id": "xp-collapse",
+      "text": "Every problem in $\\mathrm{XP}$ would become fixed-parameter tractable.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The reductions supplied by W[1]-hardness cover W[1]. In fact, FPT is strictly contained in uniform XP by a time hierarchy argument."
+    },
+    {
+      "id": "one-source",
+      "text": "At most one additional $\\mathrm{W[1]}$ problem would inherit the algorithm, since each reduction has a different time bound.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "FPT is a statement about one problem at a time. Each source reduction may use its own computable multiplier and fixed exponent."
+    },
+    {
+      "id": "hardness-lost",
+      "text": "$k$-Clique would cease to be $\\mathrm{W[1]}$-hard once an FPT decider existed.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Hardness is about the existence of reductions. Finding a faster algorithm would preserve those reductions and give faster algorithms for their sources."
+    },
+    {
+      "id": "only-slices",
+      "text": "For the other $\\mathrm{W[1]}$ problems, the composition would give only isolated polynomial-time slice deciders.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Both the reduction and the target decider work uniformly on all parameter values. Their composition preserves that uniformity as well as an FPT bound."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cai, Chen, Downey and Fellows — Advice Classes of Parameterized Tractability, §1",
+      "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/advice.pdf"
+    },
+    {
+      "title": "Martin Koutecký — Parameterized Algorithms, Lecture 2 (parameterized reductions)",
+      "url": "https://iuuk.mff.cuni.cz/~koutecky/paralg2627-graph/lecture-2-proving-the-hard-side.html"
+    },
+    {
+      "title": "Downey and Fellows — Provable Intractability: The Class XP",
+      "url": "https://link.springer.com/chapter/10.1007/978-1-4471-5559-1_27"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-16-fpt-reduction"
+  ]
+}

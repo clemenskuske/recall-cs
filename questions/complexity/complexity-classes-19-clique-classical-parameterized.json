@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-19-clique-classical-parameterized",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prerequisites": [
+    "complexity-classes-03-np-definition",
+    "complexity-classes-15-w1-completeness"
+  ],
+  "prompt": "The input for CLIQUE is an adjacency matrix of a finite simple undirected graph and a positive integer $k$. The task is to decide whether some $k$ distinct vertices are pairwise adjacent. Which classification is established for the classical language and for the problem parameterized by $k$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, $\\mathrm{W[1]}$-complete and in $\\mathrm{XP}$.",
+      "correct": true,
+      "explanation": "A list of $k$ vertices is a polynomially checkable certificate, and a reduction from SAT gives classical hardness. In the $\\mathrm{XP}$ algorithm, reject if $k$ exceeds the vertex count, then enumerate $k$-vertex subsets. $\\mathrm{W[1]}$-completeness does not rule out that bound."
+    },
+    {
+      "id": "np-fpt",
+      "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, the enumeration algorithm is $\\mathrm{FPT}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The polynomial degree of enumeration grows with $k$. This algorithm establishes $\\mathrm{XP}$ membership."
+    },
+    {
+      "id": "outside-xp",
+      "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, it is outside $\\mathrm{XP}$ unless $\\mathrm{P}=\\mathrm{NP}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "For each fixed $k$, enumeration is polynomial in the graph size. One uniform enumeration algorithm establishes $\\mathrm{XP}$ unconditionally."
+    },
+    {
+      "id": "all-slices-hard",
+      "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, the same hardness proof establishes $\\mathrm{NP}$-hardness for every fixed-$k$ slice.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The classical reduction uses an output $k$ that grows with the input. Every fixed-$k$ slice is in $\\mathrm{P}$ by enumeration, so proving any such slice $\\mathrm{NP}$-hard would require $\\mathrm{P}=\\mathrm{NP}$."
+    },
+    {
+      "id": "slices-to-p",
+      "text": "Classically in $\\mathrm{P}$ by enumerating the $k$-vertex subsets. With parameter $k$, in $\\mathrm{XP}$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Classical polynomial time requires a single constant degree even as $k$ grows. Enumeration supplies a degree that depends on the input value $k$."
+    },
+    {
+      "id": "w1-exclusion",
+      "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, $\\mathrm{W[1]}$-completeness rules out $\\mathrm{XP}$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "$\\mathrm{W[1]}$ is contained in $\\mathrm{XP}$. For $\\mathrm{W[1]}$-hard problems, it is the existence of an $\\mathrm{FPT}$ algorithm that would imply the conjectured separation fails."
+    },
+    {
+      "id": "complement-confusion",
+      "text": "Classically $\\mathrm{coNP}$-complete by checking a proposed clique. With parameter $k$, $\\mathrm{W[1]}$-complete.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A proposed clique certifies a yes-instance of CLIQUE. That check supports $\\mathrm{NP}$ membership. The complementary language is $\\mathrm{coNP}$-complete."
+    },
+    {
+      "id": "p-np-gives-hardness",
+      "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, the $\\mathrm{W[1]}$-hardness proof needs $\\mathrm{P}\\ne\\mathrm{NP}$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The reductions that prove $\\mathrm{W[1]}$-hardness are unconditional. Inferring that no $\\mathrm{FPT}$ algorithm exists requires a class separation."
+    },
+    {
+      "id": "w1-gives-separation",
+      "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, its $\\mathrm{W[1]}$-completeness proves $\\mathrm{FPT}\\ne\\mathrm{W[1]}$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Completeness implies that an $\\mathrm{FPT}$ algorithm for CLIQUE would put all of $\\mathrm{W[1]}$ in $\\mathrm{FPT}$. It leaves the existence of that algorithm open."
+    },
+    {
+      "id": "xp-reduction",
+      "text": "Classically $\\mathrm{NP}$-complete. With parameter $k$, the stated $\\mathrm{W[1]}$ classification uses arbitrary $\\mathrm{XP}$-time reductions.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "$\\mathrm{W[1]}$-completeness uses $\\mathrm{FPT}$ many-one reductions with a computable bound on the output parameter. Allowing an exponent that grows with the parameter would weaken the running-time requirement."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Richard Karp, Reducibility Among Combinatorial Problems: CLIQUE",
+      "url": "https://www2.seas.gwu.edu/~simhaweb/champalg/tsp/papers/KarpOriginal.pdf"
+    },
+    {
+      "title": "Cygan et al., Parameterized Algorithms, Chapter 13: Fixed-parameter intractability",
+      "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+    }
+  ]
+}

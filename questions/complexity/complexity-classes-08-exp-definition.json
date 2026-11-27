@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-08-exp-definition",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L\\subseteq\\{0,1\\}^*$ be a decision language and $n$ the input length. What is the standard deterministic time bound in the definition of $L\\in\\mathsf{EXP}$ (also called $\\mathsf{EXPTIME}$)?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "A decider runs in worst-case time $O(2^{n^c})$ for some constant integer $c\\ge 1$.",
+      "correct": true,
+      "explanation": "The degree $c$ may depend on the language and machine but stays fixed across all inputs. This allows time exponential in any fixed polynomial in $n$."
+    },
+    {
+      "id": "polytime",
+      "text": "A decider runs in worst-case time $O(n^c)$ for some constant integer $c\\ge 1$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This polynomial bound defines $\\mathsf{P}$. The time hierarchy separates it from $\\mathsf{EXP}$."
+    },
+    {
+      "id": "exp-workspace",
+      "text": "A decider uses at most $O(2^{n^c})$ work-tape cells for some constant integer $c\\ge 1$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This is a space bound for $\\mathsf{EXPSPACE}$. The definition of $\\mathsf{EXP}$ bounds steps."
+    },
+    {
+      "id": "double-exponential",
+      "text": "A decider runs in worst-case time $O(2^{2^{n^c}})$ for some constant integer $c\\ge 1$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This defines double-exponential time. A polynomial in the exponent suffices for $\\mathsf{EXP}$."
+    },
+    {
+      "id": "linear-exponent",
+      "text": "A decider runs in worst-case time $O(2^{cn})$ for some constant integer $c\\ge 1$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This defines $\\mathsf{E}$, with a linear exponent. The time hierarchy separates it from $\\mathsf{EXP}$, which permits higher-degree exponents."
+    },
+    {
+      "id": "nondeterministic-time",
+      "text": "A nondeterministic decider halts on every branch in $O(2^{n^c})$ time for some constant integer $c\\ge 1$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This defines $\\mathsf{NEXP}$. The $\\mathsf{EXP}$ definition uses a deterministic decider."
+    },
+    {
+      "id": "exponential-lower-bound",
+      "text": "Every decider requires $2^{\\Omega(n)}$ worst-case time.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Membership is an upper bound on the time of some decider. Languages with much faster deciders, including all of $\\mathsf{P}$, belong too."
+    },
+    {
+      "id": "every-exponent",
+      "text": "For each real constant $c>0$, some decider runs in worst-case time $O(2^{n^c})$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Allowing a machine for every $c$, even $c$ below $1$, imposes stronger bounds. $\\mathsf{EXP}$ needs one fixed exponent."
+    },
+    {
+      "id": "fixed-quadratic",
+      "text": "A decider runs in worst-case time $O(2^{n^2})$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Fixing the exponent to degree two excludes languages requiring more time by the time hierarchy theorem."
+    },
+    {
+      "id": "quasipolynomial-time",
+      "text": "A decider runs in worst-case time $O(2^{(\\log(n+2))^c})$ for some constant integer $c\\ge 1$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A polynomial in the logarithm gives a quasipolynomial time bound. A polynomial in the input length itself permits larger bounds."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arora and Barak — Computational Complexity: EXP and NEXP, Definition 2.24",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=73"
+    },
+    {
+      "title": "Arora and Barak — Computational Complexity: deterministic time hierarchy",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=82"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-01-p-definition",
+    "complexity-classes-07-pspace-definition"
+  ]
+}

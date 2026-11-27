@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-16-fpt-reduction",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let a deterministic many-one map between parameterized decision problems send every $(x,k)$ to $(y,k')$ with the same yes/no answer, where $x,y$ are binary strings and $k,k'$ are nonnegative integers. Let $n$ be the total source input length, taken to be at least $2$, and $T$ the map's running time in steps. Which bounds suffice to make it an FPT reduction?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$T\\le2^{k^2}n^3$ and the binary encoding of $k'$ has at most $k+4$ bits.",
+      "correct": true,
+      "explanation": "The time has a fixed exponent of $n$. The bit bound implies $k'<2^{k+4}$, a computable bound that depends on the source parameter alone."
+    },
+    {
+      "id": "parameter-by-length",
+      "text": "$T\\le n^3$ and $k'\\le n$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "A polynomial-time map can increase the output parameter with the input length even when $k$ is fixed. The parameter needs a bound in terms of $k$ alone."
+    },
+    {
+      "id": "xp-time",
+      "text": "$T\\le n^{k+2}$ and $k'\\le k+4$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The parameter bound is sufficient. The time bound has a degree that grows with $k$, so it certifies only XP running time."
+    },
+    {
+      "id": "exp-time",
+      "text": "$T\\le2^n(k+1)^3$ and $k'\\le k$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The target parameter is controlled, but the stated time can be exponential on a single fixed-$k$ slice."
+    },
+    {
+      "id": "log-length-parameter",
+      "text": "$T\\le2^kn^3$ and $k'\\le k+\\lfloor\\log_2 n\\rfloor$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Even logarithmic growth of $k'$ with $n$ can make $k'$ unbounded while $k$ stays fixed."
+    },
+    {
+      "id": "multiplicative-parameter",
+      "text": "$T\\le2^kn^3$ and $k'\\le 2^k n$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The time is of FPT form, but the bound on $k'$ still grows with unrestricted input length at each fixed $k$."
+    },
+    {
+      "id": "quasipolynomial-time",
+      "text": "$T\\le n^{\\log_2 n}$ and $k'\\le 2^k$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The parameter bound suffices, but the time bound can grow faster than any fixed power of $n$ even with $k$ fixed."
+    },
+    {
+      "id": "log-bits",
+      "text": "$T\\le2^kn^3$ and the binary encoding of $k'$ has at most $k+\\lceil\\log_2 n\\rceil$ bits.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A bit bound that grows with $n$ does not give a bound depending only on $k$. At fixed $k$, it can still allow arbitrarily large target parameters."
+    },
+    {
+      "id": "output-data-only",
+      "text": "$T\\le2^kn^3$ and the length of $y$ is at most $2^k$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The target parameter is $k'$, not the length of $y$. Bounding the data string leaves $k'$ uncontrolled."
+    },
+    {
+      "id": "actual-parameter-computable",
+      "text": "$T\\le2^kn^3$ and $k'$ can be computed from the whole source input $(x,k)$ in polynomial time.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Computing $k'$ efficiently does not bound its value in terms of $k$. For example, computing and outputting $n$ can still make $k'$ unbounded on a fixed slice."
+    }
+  ],
+  "sources": [
+    {
+      "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+      "url": "https://www.mdpi.com/1999-4893/12/9/188"
+    },
+    {
+      "title": "Martin Koutecký — Parameterized Algorithms, Lecture 2 (parameterized reductions)",
+      "url": "https://iuuk.mff.cuni.cz/~koutecky/paralg2627-graph/lecture-2-proving-the-hard-side.html"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-09-fpt-definition"
+  ]
+}

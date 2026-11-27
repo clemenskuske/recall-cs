@@ -49,8 +49,8 @@
   },
   {
     "id": "complexity",
-    "title": "Complexity",
-    "description": "Understand the limits of computation.",
+    "title": "Complexity classes",
+    "description": "P, NP, coNP, PSPACE, EXP, FPT, XP, and W[1], with definitions and comparisons.",
     "symbol": "braces",
     "color": "sand",
     "defaultSelected": false

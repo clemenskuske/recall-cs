@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-05-conp-definition",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L\\subseteq\\{0,1\\}^*$ be a decision language and let $\\overline L=\\{0,1\\}^*\\setminus L$. Which condition is the standard complement definition of $L\\in\\mathsf{coNP}$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$\\overline L\\in\\mathsf{NP}$.",
+      "correct": true,
+      "explanation": "Complementing exchanges members and nonmembers, so the NP verifier for the complement certifies no-instances of the original language."
+    },
+    {
+      "id": "outside-np",
+      "text": "$L\\notin\\mathsf{NP}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Complementation acts on each language. For example, $\\varnothing$ is in both classes because it and its complement are decidable in polynomial time."
+    },
+    {
+      "id": "same-language-np",
+      "text": "$L\\in\\mathsf{NP}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This calls for certificates of membership in the original language. Complementing requires certificates of nonmembership."
+    },
+    {
+      "id": "both-in-np",
+      "text": "$L\\in\\mathsf{NP}$ and $\\overline L\\in\\mathsf{NP}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This defines $\\mathsf{NP}\\cap\\mathsf{coNP}$. The standard $\\mathsf{coNP}$ condition places its verifier requirement on $\\overline L$ alone."
+    },
+    {
+      "id": "decide-complement",
+      "text": "$\\overline L$ has a deterministic polynomial-time decider.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Flipping the output makes this a definition of $\\mathsf{P}$. The complement definition of $\\mathsf{coNP}$ uses an $\\mathsf{NP}$ verifier."
+    },
+    {
+      "id": "complement-hard",
+      "text": "$\\overline L$ is $\\mathsf{NP}$-hard under polynomial-time many-one reductions.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Hardness concerns reductions into $\\overline L$. A verifier for $\\overline L$ gives membership in $\\mathsf{NP}$."
+    },
+    {
+      "id": "complement-complete",
+      "text": "$\\overline L$ is $\\mathsf{NP}$-complete under polynomial-time many-one reductions.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This adds a hardness requirement. For example, the empty language belongs to $\\mathsf{NP}$ and receives no many-one reduction from any language with a member."
+    },
+    {
+      "id": "either-in-np",
+      "text": "At least one of $L$ and $\\overline L$ is in $\\mathsf{NP}$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "This gives the union $\\mathsf{NP}\\cup\\mathsf{coNP}$. Only the status of $\\overline L$ enters the complement definition."
+    },
+    {
+      "id": "recognizable-complement",
+      "text": "$\\overline L$ is Turing-recognizable, with no time bound.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Recognizability lets the machine loop on nonmembers and gives no short-witness guarantee. Such complements can even be undecidable."
+    },
+    {
+      "id": "relative-complement",
+      "text": "$L=U\\setminus A$ for some $U\\subseteq\\{0,1\\}^*$ and some $A\\in\\mathsf{NP}$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "With $U$ freely chosen, every language satisfies this by taking $U=L$ and $A=\\varnothing$. The universe for the standard complement is all binary strings."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Carnegie Mellon 15-451 — More NP-Complete Problems, Definition 23.6",
+      "url": "https://www.cs.cmu.edu/afs/cs/academic/class/15451-s04/www/Lectures/chapter23.pdf"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-03-np-definition"
+  ]
+}

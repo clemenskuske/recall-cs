@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-14-running-time-classification",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "For independent integers $n\\ge2$ (input length) and $k\\ge0$ (parameter), which statement about the time bound $n^2(\\log_2 n)^k$ is true? A fixed-parameter bound has the form $h(k)n^c$ with a computable function $h$ from nonnegative to positive integers and a fixed positive integer $c$.",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "It has a fixed-parameter bound since $(\\log_2 n)^k\\le 2^k k!\\,n$.",
+      "correct": true,
+      "explanation": "For $t=\\ln n$, the exponential series gives $t^k/k!\\le e^t=n$. Also $1/\\ln 2<2$. The full bound is therefore at most $2^k k!\\,n^3$."
+    },
+    {
+      "id": "log-independent",
+      "text": "The bound is at most $n^2$ because $\\log_2 n$ grows slower than $n$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "For $n>2$ and $k>0$, the logarithmic factor is greater than $1$. Slow growth does not allow eliminating the factor."
+    },
+    {
+      "id": "log-exceeds-poly",
+      "text": "The bound grows faster than every polynomial in $n$ for each fixed $k>0$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "For fixed $k$, the logarithmic factor grows more slowly than a single power of $n$. The factor multiplying $n^3$ can be chosen to depend only on $k$."
+    },
+    {
+      "id": "only-xp",
+      "text": "It admits an XP bound, but no fixed-parameter bound, because the parameter appears as an exponent.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The exponent is applied to a logarithm. Its whole contribution can be bounded by a parameter-only factor times $n$."
+    },
+    {
+      "id": "no-prefactor-needed",
+      "text": "The bound is at most $n^3$ for all $k$ because $\\log_2 n\\le n$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The inequality for a single factor cannot bound all $k$ factors by one copy of $n$. For example, at $n=k=4$, the logarithmic factor is $2^4$, which exceeds $n$."
+    },
+    {
+      "id": "fixed-degree-two",
+      "text": "It admits a bound $h(k)n^2$ because the logarithmic factor is subpolynomial in $n$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "At $k=1$ the ratio to $n^2$ is $\\log_2 n$, which grows without bound. An additional power of $n$ can absorb it."
+    },
+    {
+      "id": "requires-parameter-cap",
+      "text": "It admits a fixed-parameter bound only if $k$ is capped by a universal constant.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "There is a separate computable multiplier $2^k k!$ for each $k$, so a uniform degree of $3$ works without capping $k$."
+    },
+    {
+      "id": "starts-at-threshold",
+      "text": "It can be bounded by $n^3$ for sufficiently large $n$ at each $k$, which shows that $n^3$ alone bounds it uniformly.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The threshold can grow with $k$. A bound meant for all $k$ and $n$ must account for the parameter dependence near and below that threshold."
+    },
+    {
+      "id": "factorial-forbidden",
+      "text": "The factorial factor needed to absorb the logarithm is too large for a fixed-parameter bound.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A factorial is computable and depends only on $k$. The definition permits it."
+    },
+    {
+      "id": "noncomputable-factors",
+      "text": "A fixed degree can work only with noncomputable multipliers because the input length is unbounded.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The exponential series supplies the explicit computable multiplier $2^k k!$. Unbounded input length is absorbed by the fixed degree."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cygan et al. — Parameterized Algorithms, §1.1 (formal definitions)",
+      "url": "https://www.mimuw.edu.pl/~malcin/book/parameterized-algorithms.pdf"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-09-fpt-definition",
+    "complexity-classes-11-xp-definition"
+  ]
+}

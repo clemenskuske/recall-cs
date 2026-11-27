@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-01-p-definition",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $L\\subseteq\\{0,1\\}^*$ be a decision language and let $n$ denote the input length. Which condition defines $L\\in\\mathsf{P}$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "One deterministic Turing machine decides $L$ in polynomial worst-case time in $n$.",
+      "correct": true,
+      "explanation": "A single machine gives a correct yes-or-no answer for every input within one polynomial bound."
+    },
+    {
+      "id": "exponential-time",
+      "text": "One deterministic Turing machine decides $L$ in worst-case time $2^{n^{O(1)}}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This defines $\\mathsf{EXP}$. Its bound permits superpolynomial time."
+    },
+    {
+      "id": "exponential-space",
+      "text": "One deterministic Turing machine decides $L$ in worst-case work space $2^{n^{O(1)}}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This defines $\\mathsf{EXPSPACE}$. It bounds memory use, with an exponential allowance."
+    },
+    {
+      "id": "decidable",
+      "text": "One deterministic Turing machine decides $L$ and halts on all inputs, with an arbitrary finite running time.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This is decidability. The running time of a decider can grow faster than every polynomial."
+    },
+    {
+      "id": "nonuniform-circuits",
+      "text": "For each length, a Boolean circuit of polynomial size in $n$ decides $L$ on that length, with arbitrary circuit choices across lengths.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Without a uniform generation requirement, circuits can encode even an undecidable bit per length."
+    },
+    {
+      "id": "quasipolynomial",
+      "text": "One deterministic Turing machine decides $L$ in worst-case time $2^{O((\\log(n+2))^2)}$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This quasipolynomial bound allows more time than any fixed power of the input length."
+    },
+    {
+      "id": "infinitely-many-lengths",
+      "text": "One deterministic Turing machine decides $L$ in polynomial worst-case time on infinitely many input lengths.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "An infinite set of easy lengths can coexist with arbitrarily hard remaining lengths."
+    },
+    {
+      "id": "average-time",
+      "text": "One deterministic Turing machine decides $L$ in polynomial average time over uniformly random strings of each length.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A few costly strings at a given length can be hidden by many cheap ones in the average."
+    },
+    {
+      "id": "machine-per-length",
+      "text": "For each input length, some deterministic Turing machine decides $L$ at that length in polynomial time, with no bound on its description size.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A machine chosen separately for one length can hardcode the answers in its finite control and read each input once."
+    },
+    {
+      "id": "numeric-value",
+      "text": "One deterministic Turing machine decides $L$ in time polynomial in $n+v$, where $v$ is the input's binary integer value, taken as zero for the empty string.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "An $n$-bit integer can have value $2^n-1$, so a polynomial in that value can be exponential in the encoding length."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arora and Barak — Computational Complexity: deterministic polynomial time",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=43"
+    },
+    {
+      "title": "Arora and Barak — Computational Complexity: polynomial-size circuits and uniformity",
+      "url": "https://theory.cs.princeton.edu/complexity/book.pdf#page=119"
+    }
+  ]
+}
