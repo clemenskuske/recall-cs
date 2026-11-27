@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-24-w2-definition-name",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Consider problems with an FPT many-one reduction to weighted satisfiability for single-output AND/OR/NOT circuits. The target parameter is the exact number of true variable inputs required. One constant bounds depth across all target circuits, and each input-to-output path contains at most two gates with fan-in greater than two. Which class has this circuit definition?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$\\mathrm{W}[2]$",
+      "correct": true,
+      "explanation": "The numbered index bounds large gates along a path. The reduction chooses a separate constant for the bound on total gates per path."
+    },
+    {
+      "id": "w1",
+      "text": "$\\mathrm{W}[1]$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Level one allows at most one large gate on each path in its defining target."
+    },
+    {
+      "id": "fpt",
+      "text": "$\\mathrm{FPT}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "In the circuit hierarchy, the class $\\mathrm{FPT}$ corresponds to weft zero. With fixed depth and fan-in at most two, only a bounded number of inputs can influence the output."
+    },
+    {
+      "id": "xp",
+      "text": "$\\mathrm{XP}$",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "XP is a uniform algorithmic time class allowing the polynomial exponent to depend on the input parameter. This definition fixes a large-gate bound for the reduction target."
+    },
+    {
+      "id": "w3",
+      "text": "$\\mathrm{W}[3]$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Level three permits up to three large gates on each path in its defining target."
+    },
+    {
+      "id": "wp",
+      "text": "$\\mathrm{W[P]}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The weighted satisfiability target for this class allows arbitrary Boolean circuits. The numbered levels impose bounds on depth and on large gates per path."
+    },
+    {
+      "id": "wsat",
+      "text": "$\\mathrm{W[SAT]}$",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This class uses weighted satisfiability for arbitrary Boolean formulas, including formulas of unbounded depth."
+    },
+    {
+      "id": "para-np",
+      "text": "$\\mathrm{para\\text{-}NP}$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "This class uses a nondeterministic FPT time bound. A nondeterministic time bound controls steps per branch, while the circuit definition here controls gates along each input-to-output path."
+    },
+    {
+      "id": "co-w2",
+      "text": "$\\mathrm{co\\text{-}W}[2]$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Taking complements exchanges yes- and no-instances. The stated target accepts when a satisfying assignment of the demanded weight exists."
+    },
+    {
+      "id": "aw-star",
+      "text": "$\\mathrm{AW}[*]$",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The alternating weighted satisfiability construction uses alternating existential and universal choices of weighted assignments to variable blocks. Here a single weighted assignment can witness a yes-instance."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cornell CS 6810 — A Brief Introduction to Parameterized Complexity, §4",
+      "url": "https://www.cs.cornell.edu/courses/cs6810/2023fa/Parameterized.pdf#page=8"
+    },
+    {
+      "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+      "url": "https://www.mdpi.com/1999-4893/12/9/188"
+    },
+    {
+      "title": "Frick and Grohe — The Complexity of First-Order and Monadic Second-Order Logic Revisited, §5.2",
+      "url": "https://www.labri.fr/perso/courcell/CoursMaster/FrickGrohe.pdf#page=15"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-23-w-hierarchy-definition"
+  ]
+}

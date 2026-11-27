@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-26-set-cover-w2",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $G=(V,E)$ be a nonempty finite simple undirected graph and let $k$ be a positive integer. For $v\\in V$, write $N(v)$ for its neighbors and $N[v]=N(v)\\cup\\{v\\}$. In Set Cover the budget bounds how many candidate sets can be used to cover the universe. Which instance tests whether $G$ has a dominating set of size at most $k$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "Universe $V$, one candidate $N[v]$ for each $v\\in V$, budget $k$.",
+      "correct": true,
+      "explanation": "A chosen vertex covers itself and its neighbors. The chosen vertices dominate precisely when their closed neighborhoods cover $V$. This parameter-preserving polynomial-time reduction transfers W[2]-hardness to Set Cover."
+    },
+    {
+      "id": "open-neighborhoods",
+      "text": "Universe $V$, one candidate $N(v)$ for each $v\\in V$, budget $k$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Open neighborhoods leave isolated vertices uncovered. A dominating set can cover an isolated vertex by choosing it."
+    },
+    {
+      "id": "edge-endpoints",
+      "text": "Universe $V$, one candidate set of endpoints per edge in $E$, budget $k$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "A star with three leaves has a dominating set of size one. One set of endpoints covers only two vertices."
+    },
+    {
+      "id": "singletons",
+      "text": "Universe $V$, one candidate $\\{v\\}$ for each $v\\in V$, budget $k$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This requires one candidate per vertex. A vertex in a dominating set can also cover its neighbors."
+    },
+    {
+      "id": "closed-complements",
+      "text": "Universe $V$, one candidate $V\\setminus N[v]$ for each $v\\in V$, budget $k$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Each complement contains precisely the vertices the corresponding choice fails to dominate. On a nonempty complete graph every complement is empty, though one vertex dominates."
+    },
+    {
+      "id": "smaller-budget",
+      "text": "Universe $V$, one candidate $N[v]$ for each $v\\in V$, budget $k-1$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The reduction uses one set for each chosen vertex, with no discount. A nonempty edgeless graph with $k=|V|$ needs all $k$ choices."
+    },
+    {
+      "id": "radius-two",
+      "text": "Universe $V$, one candidate of vertices within distance two of each $v\\in V$, budget $k$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "On a four-vertex path, an interior vertex reaches the whole graph within two steps. No single vertex dominates the path within one step."
+    },
+    {
+      "id": "pairwise-unions",
+      "text": "Universe $V$, one candidate $N[u]\\cup N[v]$ for each pair of distinct vertices $u,v\\in V$, budget $k$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "One candidate can encode two choices. With two isolated vertices and $k=1$, the union covers both vertices but a single vertex cannot dominate both."
+    },
+    {
+      "id": "maximum-degree-only",
+      "text": "Universe $V$, one candidate $N[v]$ for each maximum-degree vertex $v\\in V$, budget $k$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A graph with one edge and one isolated vertex has a dominating set of size two. The candidates from the two maximum-degree vertices both miss the isolated vertex."
+    },
+    {
+      "id": "universe-size-budget",
+      "text": "Universe $V$, one candidate $N[v]$ for each $v\\in V$, budget $|V|$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Choosing all these candidates always covers $V$. A graph with two isolated vertices and $k=1$ has no dominating set within the source budget."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Raman and Saurabh — Parameterized Complexity of Neighborhood Problems in Graphs with no Small Cycles, §3",
+      "url": "https://www.imsc.res.in/~vraman/pub/dsswat.pdf"
+    },
+    {
+      "title": "Cygan et al., Parameterized Algorithms, Theorem 13.10: From Dominating Set to Set Cover",
+      "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf#page=447"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-25-dominating-set-w2"
+  ]
+}

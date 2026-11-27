@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-30-w-levels-reduction-direction",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prerequisites": [
+    "complexity-classes-25-dominating-set-w2",
+    "complexity-classes-15-w1-completeness"
+  ],
+  "prompt": "For finite simple undirected graphs and nonnegative integer $k$, Clique asks for $k$ pairwise adjacent vertices and Dominating Set asks for a set of at most $k$ vertices such that each vertex belongs to the set or has a neighbor in it. Both use parameter $k$. Which statement about FPT many-one reductions between them follows from their respective $\\mathrm{W}[1]$- and $\\mathrm{W}[2]$-completeness?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "Clique reduces to Dominating Set. Dominating Set reduces to Clique exactly if $\\mathrm{W}[1]=\\mathrm{W}[2]$.",
+      "correct": true,
+      "explanation": "Clique belongs to $\\mathrm{W}[2]$ by inclusion, so $\\mathrm{W}[2]$-hardness gives the forward reduction. A reverse reduction would put Dominating Set in $\\mathrm{W}[1]$, making every $\\mathrm{W}[2]$ problem a member of $\\mathrm{W}[1]$. If the levels are equal, Clique's hardness gives that reverse reduction."
+    },
+    {
+      "id": "both-unconditional",
+      "text": "Both reductions follow unconditionally because $\\mathrm{W}[1]\\subseteq\\mathrm{W}[2]$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The inclusion puts Clique in $\\mathrm{W}[2]$. It supplies no membership of Dominating Set in $\\mathrm{W}[1]$."
+    },
+    {
+      "id": "reverse-unconditional",
+      "text": "Dominating Set reduces to Clique. Clique reduces to Dominating Set exactly if $\\mathrm{W}[1]=\\mathrm{W}[2]$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The known containment supports reducing Clique to the complete problem for the larger class. The reverse reduction would put the larger class inside the smaller one."
+    },
+    {
+      "id": "impossible-forward",
+      "text": "Clique cannot reduce to Dominating Set because the problems are complete for different levels.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Clique lies in $\\mathrm{W}[2]$. Completeness of Dominating Set gives incoming reductions from all problems in that class."
+    },
+    {
+      "id": "np-hardness",
+      "text": "Both reductions follow from classical NP-completeness, even when a reduction allows the target parameter to grow with the full input length.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Classical reductions need no bound on the target parameter. FPT reductions require a computable bound depending only on the source parameter."
+    },
+    {
+      "id": "reverse-without-hardness",
+      "text": "To obtain Dominating Set's reduction to Clique from equality of the levels, Clique's membership in $\\mathrm{W}[1]$ alone suffices.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Membership of the target supplies no incoming reductions. Clique must be $\\mathrm{W}[1]$-hard for its classification to guarantee such a reduction."
+    },
+    {
+      "id": "reverse-proves-strictness",
+      "text": "A reduction from Dominating Set to Clique would prove $\\mathrm{W}[1]\\subsetneq\\mathrm{W}[2]$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "It would put the $\\mathrm{W}[2]$-complete problem in $\\mathrm{W}[1]$. Composing reductions would prove the two levels equal."
+    },
+    {
+      "id": "xp-implies-reductions",
+      "text": "Since both problems have XP algorithms, they reduce to each other in FPT time by deciding each input and returning a fixed instance.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "That construction would need a source decider with FPT running time. XP permits the polynomial degree to grow with the parameter."
+    },
+    {
+      "id": "needs-equal-budget",
+      "text": "An FPT reduction in either direction would follow only if it preserves the budget $k$ exactly.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The target budget may change under an FPT reduction. A computable bound in terms of the source budget suffices."
+    },
+    {
+      "id": "forward-proves-w2-hardness",
+      "text": "The forward reduction proves Clique is $\\mathrm{W}[2]$-hard because its target is $\\mathrm{W}[2]$-complete.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Hardness transfers from the source to the target of a reduction. This reduction supplies no way to map arbitrary problems from the larger class to Clique."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cygan et al., Parameterized Algorithms, §13.3 and Fig. 13.4: Completeness and reductions between W levels",
+      "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+    },
+    {
+      "title": "Stephan Kreutzer, Algorithmic Meta-Theorems, §2.4: Parameterized Complexity",
+      "url": "https://www.cs.ox.ac.uk/stephan.kreutzer/Publications/amt-survey.pdf"
+    }
+  ]
+}

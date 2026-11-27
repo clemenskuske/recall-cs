@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-29-w2-fpt-collapse",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prerequisites": [
+    "complexity-classes-25-dominating-set-w2",
+    "complexity-classes-21-fpt-xp-strictness"
+  ],
+  "prompt": "Dominating Set on finite simple undirected graphs asks for a set of at most $k$ vertices such that every vertex belongs to the set or has a neighbor in it. The parameter $k$ is a nonnegative integer. Suppose it has an FPT algorithm. What follows from its $\\mathrm{W}[2]$-completeness under FPT many-one reductions and the established class containments?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "$\\mathrm{FPT}=\\mathrm{W}[1]=\\mathrm{W}[2]$ and $\\mathrm{W}[2]\\subsetneq\\mathrm{XP}$.",
+      "correct": true,
+      "explanation": "Compose each $\\mathrm{W}[2]$ problem's reduction with the algorithm for Dominating Set. That gives $\\mathrm{W}[2]\\subseteq\\mathrm{FPT}$. Since $\\mathrm{W}[1]$ lies between them it becomes equal as well, and the unconditional separation $\\mathrm{FPT}\\subsetneq\\mathrm{XP}$ still applies."
+    },
+    {
+      "id": "xp-equals-fpt",
+      "text": "$\\mathrm{FPT}=\\mathrm{W}[1]=\\mathrm{W}[2]=\\mathrm{XP}$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The algorithm collapses $\\mathrm{W}[2]$ to $\\mathrm{FPT}$. Time hierarchy diagonalization separates $\\mathrm{XP}$ from $\\mathrm{FPT}$ unconditionally."
+    },
+    {
+      "id": "w1-below-fpt",
+      "text": "$\\mathrm{W}[1]\\subsetneq\\mathrm{FPT}=\\mathrm{W}[2]$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The standard chain starts with $\\mathrm{FPT}\\subseteq\\mathrm{W}[1]$. Once $\\mathrm{W}[2]=\\mathrm{FPT}$, the intermediate class must equal both."
+    },
+    {
+      "id": "w2-stays-above",
+      "text": "$\\mathrm{FPT}=\\mathrm{W}[1]\\subsetneq\\mathrm{W}[2]$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Every problem in $\\mathrm{W}[2]$ reduces to Dominating Set. Composing with an FPT algorithm puts all of $\\mathrm{W}[2]$ in $\\mathrm{FPT}$."
+    },
+    {
+      "id": "completeness-lost",
+      "text": "Dominating Set ceases to be $\\mathrm{W}[2]$-complete.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The same membership proof and reductions still hold. The faster algorithm makes every problem in the class fixed-parameter tractable."
+    },
+    {
+      "id": "needs-polynomial-time",
+      "text": "$\\mathrm{W}[2]=\\mathrm{FPT}$ requires the algorithm for Dominating Set to be polynomial in the whole input length.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The composition needs a fixed exponent on input length and allows a computable factor depending on the parameter. An FPT algorithm already has that form."
+    },
+    {
+      "id": "strict-despite-equal",
+      "text": "The algorithm would make $\\mathrm{W}[1]=\\mathrm{W}[2]$ while preserving $\\mathrm{FPT}\\subsetneq\\mathrm{W}[1]$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "With an FPT algorithm for the complete problem, $\\mathrm{W}[2]\\subseteq\\mathrm{FPT}$. Its subclass $\\mathrm{W}[1]$ then also lies in $\\mathrm{FPT}$."
+    },
+    {
+      "id": "equal-parameters-required",
+      "text": "The composition would yield FPT algorithms only for reductions that keep the parameter exactly equal to $k$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Each reduction's output parameter can change. A computable bound in terms of its source parameter suffices because the algorithm's parameter-dependent factor can be bounded over that finite range."
+    },
+    {
+      "id": "membership-only",
+      "text": "The conclusion would be the same if Dominating Set were only known to belong to $\\mathrm{W}[2]$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Membership alone need not give incoming reductions from every $\\mathrm{W}[2]$ problem. It is the hardness part of completeness that gives them."
+    },
+    {
+      "id": "entire-w-hierarchy",
+      "text": "The class containments force every finite level $\\mathrm{W}[t]$, for every integer $t\\ge1$, to equal $\\mathrm{FPT}$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "For $t>2$, containment gives $\\mathrm{W}[2]\\subseteq\\mathrm{W}[t]$. The equality at level two alone supplies no reverse containment from these inclusions."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cygan et al., Parameterized Algorithms, Theorems 13.2 and 13.21: FPT reductions and Dominating Set completeness",
+      "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+    },
+    {
+      "title": "Stephan Kreutzer, Algorithmic Meta-Theorems, §2.4: Parameterized Complexity",
+      "url": "https://www.cs.ox.ac.uk/stephan.kreutzer/Publications/amt-survey.pdf"
+    }
+  ]
+}

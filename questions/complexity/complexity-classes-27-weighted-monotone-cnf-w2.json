@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-27-weighted-monotone-cnf-w2",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $F$ be a CNF formula whose clauses contain only positive variables from its variable set $X$, with no bound on clause width. Given an integer $0\\le k\\le |X|$, Weighted Monotone CNF-SAT asks whether $F$ is satisfied by setting exactly $k$ variables true. Which selection condition is equivalent?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "At most $k$ variables from $X$ can be chosen so that every clause contains a chosen variable.",
+      "correct": true,
+      "explanation": "The true variables form a hitting set for the clause-variable sets. A smaller hitting set can be padded to size $k$ because $X$ contains enough variables and making extra variables true preserves every satisfied clause. The unrestricted-width problem is W[2]-complete."
+    },
+    {
+      "id": "all-variables",
+      "text": "At most $k$ variables from $X$ can be chosen so that every clause has all its variables chosen.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "One true literal satisfies a disjunction. For a single clause with two distinct variables, choosing either one suffices with $k=1$."
+    },
+    {
+      "id": "one-clause",
+      "text": "At most $k$ variables from $X$ can be chosen so that some clause contains a chosen variable.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "A conjunction requires every clause to be satisfied. Two unit clauses on distinct variables need two choices, even though one choice hits a clause."
+    },
+    {
+      "id": "cover-variables-with-clauses",
+      "text": "At most $k$ clauses can be chosen so that every variable in $X$ occurs in a chosen clause.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This chooses clauses and covers variables. In $(a\\lor b)\\land(a\\lor c)$ with distinct variables $a,b,c$, choosing $a$ satisfies both clauses, but neither clause contains every variable."
+    },
+    {
+      "id": "exactly-one-per-clause",
+      "text": "Exactly $k$ variables from $X$ can be chosen so that each clause contains exactly one chosen variable.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A clause may contain several true variables. A single two-variable clause is satisfied by setting both true for $k=2$."
+    },
+    {
+      "id": "false-weight",
+      "text": "Exactly $k$ variables from $X$ can be set false and the rest set true to satisfy $F$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The weight counts true variables. A formula consisting of one positive unit clause is a yes-instance at $k=1$ by setting its only variable true."
+    },
+    {
+      "id": "one-variable-hits-all",
+      "text": "Exactly $k$ variables from $X$ can be chosen so that each chosen variable occurs in every clause.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Different chosen variables can satisfy different clauses. Two distinct positive unit clauses can be satisfied together by two choices, though neither variable occurs in both."
+    },
+    {
+      "id": "minimal-hitting-set",
+      "text": "Exactly $k$ variables from $X$ can be chosen to hit every clause and every proper subset fails to hit every clause.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The weight is exact, but the true variables need not form a minimal hitting set. A two-variable clause can accept two true variables even though each singleton already hits it."
+    },
+    {
+      "id": "width-threshold",
+      "text": "Every clause contains at least $k$ distinct variables.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "This condition deals with the size of each clause and misses the shared budget. At $k=1$, two distinct positive unit clauses meet the width threshold but need two choices."
+    },
+    {
+      "id": "local-budget",
+      "text": "At most $k$ variables can be chosen separately from each clause to hit that clause.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The budget applies to one shared set of true variables. Separate choices of one variable from each of two distinct unit clauses can exceed a global budget of one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kanj and Xia — What Makes Normalized Weighted Satisfiability Tractable",
+      "url": "https://arxiv.org/abs/1112.1040"
+    },
+    {
+      "title": "Cygan et al., Parameterized Algorithms, Theorems 13.19 and 13.21: Weighted monotone CNF and Hitting Set",
+      "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf#page=454"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-26-set-cover-w2"
+  ]
+}

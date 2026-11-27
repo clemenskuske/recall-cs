@@ -50,7 +50,7 @@
   {
     "id": "complexity",
     "title": "Complexity classes",
-    "description": "P, NP, coNP, PSPACE, EXP, FPT, XP, and W[1], with definitions and comparisons.",
+    "description": "Classical and parameterized complexity, from P and NP to FPT, XP, and the W-hierarchy.",
     "symbol": "braces",
     "color": "sand",
     "defaultSelected": false

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1a9ef868c050bc9e",
+  "version": "a658806149531488",
   "topics": [
     {
       "id": "dense-graph-classes",
@@ -29,7 +29,7 @@
     {
       "id": "complexity",
       "title": "Complexity classes",
-      "description": "P, NP, coNP, PSPACE, EXP, FPT, XP, and W[1], with definitions and comparisons.",
+      "description": "Classical and parameterized complexity, from P and NP to FPT, XP, and the W-hierarchy.",
       "symbol": "braces",
       "color": "sand",
       "defaultSelected": false
@@ -8475,6 +8475,839 @@
         }
       ],
       "sources": [
+        {
+          "title": "Stephan Kreutzer, Algorithmic Meta-Theorems, §2.4: Parameterized Complexity",
+          "url": "https://www.cs.ox.ac.uk/stephan.kreutzer/Publications/amt-survey.pdf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-22-circuit-weft",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $C$ be a Boolean circuit of AND, OR, and NOT gates with a single output and at least one directed path from a variable input to it. Call an AND or OR gate large if it has more than two incoming wires. Which statistic is the weft of $C$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "The maximum number of large gates on a directed input-to-output path.",
+          "correct": true,
+          "explanation": "Both large AND gates and large OR gates count along the same path. For parallel branches, evaluate the count on each path separately before taking the maximum."
+        },
+        {
+          "id": "depth",
+          "text": "The maximum number of logic gates on a directed input-to-output path.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This measures depth. Binary AND and OR gates and unary NOT gates contribute to depth, while the weft counts only large gates."
+        },
+        {
+          "id": "total-large",
+          "text": "The total number of large gates in $C$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Parallel branches can each contain a large gate while every input-to-output path meets at most one."
+        },
+        {
+          "id": "highest-fan-in",
+          "text": "The maximum number of incoming wires at a gate on any input-to-output path, or zero if there is no gate on such a path.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "A single AND gate with a thousand incoming wires contributes one to the weft."
+        },
+        {
+          "id": "fan-out",
+          "text": "The maximum number of gates with more than two outgoing wires on a directed input-to-output path.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Outgoing wires measure fan-out. For example, a binary AND gate driving ten gates still counts as small."
+        },
+        {
+          "id": "minimum-path-count",
+          "text": "The minimum number of large gates on a directed input-to-output path.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A path of small gates can coexist with another that passes through several large gates. The latter can determine the weft."
+        },
+        {
+          "id": "consecutive-large",
+          "text": "The maximum length of a consecutive run of large gates on a directed input-to-output path.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Two large gates on a path still both count if a unary NOT gate lies between them."
+        },
+        {
+          "id": "separate-gate-types",
+          "text": "The larger of the maximum counts of large AND gates and large OR gates, each taken over directed input-to-output paths.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A path with one large AND gate and one large OR gate contributes two, even if neither type ever occurs twice on a path."
+        },
+        {
+          "id": "longest-path-only",
+          "text": "The maximum count of large gates among the directed input-to-output paths of greatest depth.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A shorter branch can contain more large gates than a longer branch made mostly of small gates."
+        },
+        {
+          "id": "reachable-from-input",
+          "text": "The largest number of large gates reachable from one variable input that can also reach the output.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "One variable input can feed several large gates on parallel branches. A directed path can follow only one of those branches."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Downey and Fellows — Fixed-Parameter Tractability and Completeness I, §3",
+          "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/1.pdf#page=10"
+        },
+        {
+          "title": "Cornell CS 6810 — A Brief Introduction to Parameterized Complexity, §4",
+          "url": "https://www.cs.cornell.edu/courses/cs6810/2023fa/Parameterized.pdf#page=8"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-23-w-hierarchy-definition",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $S_{s,d}$ ask if a single-output AND/OR/NOT circuit accepts with exactly $k$ true inputs, with nonnegative integer $k$ as parameter. For integers $s\\ge0$ and $d\\ge1$, the target bounds weft by $s$ and depth by $d$. Weft and depth maximize, respectively, the counts of gates with fan-in greater than two and of all gates on an input-to-output path. For a fixed integer $t\\ge1$ and parameterized problem $Q$, which rule defines $Q\\in\\mathrm{W}[t]$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "For some fixed $d\\ge 1$, $Q$ admits an FPT many-one reduction to $S_{t,d}$.",
+          "correct": true,
+          "explanation": "One depth bound works for every output of the reduction. The bound can depend on $Q$ and the reduction. The target parameter is the demanded assignment weight."
+        },
+        {
+          "id": "reverse-direction",
+          "text": "For some fixed $d\\ge 1$, $S_{t,d}$ admits an FPT many-one reduction to $Q$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This transfers algorithms for $Q$ back to $S_{t,d}$. To show membership, the reduction needs to send instances of $Q$ to the weighted satisfiability problem."
+        },
+        {
+          "id": "polytime-only",
+          "text": "For some fixed $d\\ge 1$, $Q$ admits a polynomial-time many-one reduction to $S_{t,d}$ without requiring a bound on the target parameter in terms of the source parameter.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "A classical reduction can let the demanded assignment weight grow with the source input length even when the source parameter stays fixed."
+        },
+        {
+          "id": "index-is-parameter",
+          "text": "For some fixed $d\\ge1$, $Q$ admits an FPT many-one reduction to $S_{t,d}$, and $t$ must equal the source parameter on all instances.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The level $t$ is fixed for the class. The source parameter can vary across instances, and the reduction can map it to a different target weight."
+        },
+        {
+          "id": "parameter-depth",
+          "text": "$Q$ admits an FPT many-one reduction to weighted circuit satisfiability with weft at most $t$ and a depth bound that may grow with the source parameter.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A parameter-dependent depth bound can be unbounded over the whole problem. The definition requires a single constant bound over all parameter values."
+        },
+        {
+          "id": "unrestricted-circuits",
+          "text": "$Q$ admits an FPT many-one reduction to weighted circuit satisfiability with no depth or weft bound.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Unrestricted weighted circuit satisfiability is the target in the definition of $\\mathrm{W[P]}$. The numbered levels specify bounded depth and a particular weft bound."
+        },
+        {
+          "id": "all-depths",
+          "text": "For each fixed $d\\ge 1$, $Q$ admits an FPT many-one reduction to $S_{t,d}$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This would require a reduction even for $d=1$. The definition permits a reduction that uses one larger depth bound throughout."
+        },
+        {
+          "id": "mutual-reductions",
+          "text": "For some fixed $d\\ge 1$, $Q$ and $S_{t,d}$ reduce to one another by FPT many-one reductions.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Membership needs the reduction out of $Q$. For example, a problem with only yes-instances belongs to the class, though $S_{t,d}$ also has no-instances."
+        },
+        {
+          "id": "each-slice",
+          "text": "For some fixed $d\\ge 1$, each slice of $Q$ at a fixed source-parameter value admits its own polynomial-time reduction to $S_{t,d}$ ignoring the target parameter.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Separate slice reductions give neither one uniform procedure nor a computable bound on the demanded assignment weight in terms of the source parameter."
+        },
+        {
+          "id": "reduction-time-xp",
+          "text": "For some fixed $d\\ge1$, $Q$ admits a many-one reduction to $S_{t,d}$ with parameter-bounded output weight and an input-length exponent that may grow with the source parameter.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "With a growing exponent, the time bound can be of XP form. FPT reductions require an exponent fixed across parameter values."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cornell CS 6810 — A Brief Introduction to Parameterized Complexity, §4",
+          "url": "https://www.cs.cornell.edu/courses/cs6810/2023fa/Parameterized.pdf#page=8"
+        },
+        {
+          "title": "Downey and Fellows — Fixed-Parameter Tractability and Completeness I, §3",
+          "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/1.pdf#page=10"
+        },
+        {
+          "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+          "url": "https://www.mdpi.com/1999-4893/12/9/188"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-22-circuit-weft"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-24-w2-definition-name",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Consider problems with an FPT many-one reduction to weighted satisfiability for single-output AND/OR/NOT circuits. The target parameter is the exact number of true variable inputs required. One constant bounds depth across all target circuits, and each input-to-output path contains at most two gates with fan-in greater than two. Which class has this circuit definition?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$\\mathrm{W}[2]$",
+          "correct": true,
+          "explanation": "The numbered index bounds large gates along a path. The reduction chooses a separate constant for the bound on total gates per path."
+        },
+        {
+          "id": "w1",
+          "text": "$\\mathrm{W}[1]$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Level one allows at most one large gate on each path in its defining target."
+        },
+        {
+          "id": "fpt",
+          "text": "$\\mathrm{FPT}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "In the circuit hierarchy, the class $\\mathrm{FPT}$ corresponds to weft zero. With fixed depth and fan-in at most two, only a bounded number of inputs can influence the output."
+        },
+        {
+          "id": "xp",
+          "text": "$\\mathrm{XP}$",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "XP is a uniform algorithmic time class allowing the polynomial exponent to depend on the input parameter. This definition fixes a large-gate bound for the reduction target."
+        },
+        {
+          "id": "w3",
+          "text": "$\\mathrm{W}[3]$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Level three permits up to three large gates on each path in its defining target."
+        },
+        {
+          "id": "wp",
+          "text": "$\\mathrm{W[P]}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The weighted satisfiability target for this class allows arbitrary Boolean circuits. The numbered levels impose bounds on depth and on large gates per path."
+        },
+        {
+          "id": "wsat",
+          "text": "$\\mathrm{W[SAT]}$",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "This class uses weighted satisfiability for arbitrary Boolean formulas, including formulas of unbounded depth."
+        },
+        {
+          "id": "para-np",
+          "text": "$\\mathrm{para\\text{-}NP}$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "This class uses a nondeterministic FPT time bound. A nondeterministic time bound controls steps per branch, while the circuit definition here controls gates along each input-to-output path."
+        },
+        {
+          "id": "co-w2",
+          "text": "$\\mathrm{co\\text{-}W}[2]$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Taking complements exchanges yes- and no-instances. The stated target accepts when a satisfying assignment of the demanded weight exists."
+        },
+        {
+          "id": "aw-star",
+          "text": "$\\mathrm{AW}[*]$",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The alternating weighted satisfiability construction uses alternating existential and universal choices of weighted assignments to variable blocks. Here a single weighted assignment can witness a yes-instance."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cornell CS 6810 — A Brief Introduction to Parameterized Complexity, §4",
+          "url": "https://www.cs.cornell.edu/courses/cs6810/2023fa/Parameterized.pdf#page=8"
+        },
+        {
+          "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+          "url": "https://www.mdpi.com/1999-4893/12/9/188"
+        },
+        {
+          "title": "Frick and Grohe — The Complexity of First-Order and Monadic Second-Order Logic Revisited, §5.2",
+          "url": "https://www.labri.fr/perso/courcell/CoursMaster/FrickGrohe.pdf#page=15"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-23-w-hierarchy-definition"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-25-dominating-set-w2",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Dominating Set takes a finite simple undirected graph and a positive integer parameter $k$. It asks for at most $k$ vertices such that every vertex is chosen or adjacent to a chosen vertex. Which statement about its standard parameterized classification is established?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "It is $\\mathrm{W[2]}$-complete under FPT many-one reductions.",
+          "correct": true,
+          "explanation": "Introduce a variable per vertex and a clause for each vertex and its neighbors. This gives membership via weighted monotone CNF. Accept when $k$ exceeds the vertex count. Otherwise pad any smaller dominating set to $k$ choices. The hardness theorem gives reductions from all $\\mathrm{W}[2]$ problems."
+        },
+        {
+          "id": "enumeration-fpt",
+          "text": "It is in $\\mathrm{FPT}$ by enumerating all subsets of size at most $k$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Subset enumeration has a polynomial whose exponent grows with $k$. It supplies an XP bound for the decision problem."
+        },
+        {
+          "id": "slice-completeness",
+          "text": "Its polynomial-time fixed-$k$ slices establish $\\mathrm{XP}$-completeness.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Completeness requires hardness in addition to membership. The brute-force XP algorithm supplies an upper bound."
+        },
+        {
+          "id": "vertex-cover-branching",
+          "text": "It is in $\\mathrm{FPT}$ by requiring a chosen endpoint of each edge and branching on its two endpoints.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Consider a triangle with a leaf attached to one triangle vertex. That vertex alone dominates the graph, and the opposite triangle edge has neither endpoint in this unique one-vertex solution."
+        },
+        {
+          "id": "only-membership",
+          "text": "It is in $\\mathrm{W[2]}$, and its $\\mathrm{W[2]}$-hardness is open.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Dominating Set is a standard complete problem for W[2]. Hardness as well as membership has been proved."
+        },
+        {
+          "id": "only-hardness",
+          "text": "It is $\\mathrm{W[2]}$-hard, and its membership in $\\mathrm{W[2]}$ is open.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A weighted monotone CNF can require that each vertex or one of its neighbors be chosen. That reduction supplies membership in W[2]."
+        },
+        {
+          "id": "classical-only",
+          "text": "Its only established hardness classification is classical NP-completeness.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The W[2]-hardness theorem uses FPT reductions, which control the output parameter. It gives a separate parameterized classification."
+        },
+        {
+          "id": "wrong-reduction-direction",
+          "text": "Its reduction to weighted monotone CNF establishes $\\mathrm{W[2]}$-hardness by itself.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A reduction to a complete problem establishes membership. Hardness needs reductions in the direction toward Dominating Set."
+        },
+        {
+          "id": "known-separation",
+          "text": "Its $\\mathrm{W[2]}$-completeness proves that it lies outside $\\mathrm{W[1]}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "If Dominating Set were in W[1], the completeness reductions would yield W[2] = W[1]. Whether these classes are equal is open."
+        },
+        {
+          "id": "clique-source",
+          "text": "A reduction from $k$-Clique to Dominating Set establishes $\\mathrm{W[1]}$-completeness.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A reduction from $k$-Clique supplies W[1]-hardness. A separate membership proof would be needed for W[1]-completeness."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cai, Chen, Downey and Fellows — Advice Classes of Parameterized Tractability, §1",
+          "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/advice.pdf"
+        },
+        {
+          "title": "Cygan et al., Parameterized Algorithms, Proposition 13.20 and Theorem 13.21",
+          "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf#page=454"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-26-set-cover-w2",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $G=(V,E)$ be a nonempty finite simple undirected graph and let $k$ be a positive integer. For $v\\in V$, write $N(v)$ for its neighbors and $N[v]=N(v)\\cup\\{v\\}$. In Set Cover the budget bounds how many candidate sets can be used to cover the universe. Which instance tests whether $G$ has a dominating set of size at most $k$?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "Universe $V$, one candidate $N[v]$ for each $v\\in V$, budget $k$.",
+          "correct": true,
+          "explanation": "A chosen vertex covers itself and its neighbors. The chosen vertices dominate precisely when their closed neighborhoods cover $V$. This parameter-preserving polynomial-time reduction transfers W[2]-hardness to Set Cover."
+        },
+        {
+          "id": "open-neighborhoods",
+          "text": "Universe $V$, one candidate $N(v)$ for each $v\\in V$, budget $k$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Open neighborhoods leave isolated vertices uncovered. A dominating set can cover an isolated vertex by choosing it."
+        },
+        {
+          "id": "edge-endpoints",
+          "text": "Universe $V$, one candidate set of endpoints per edge in $E$, budget $k$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "A star with three leaves has a dominating set of size one. One set of endpoints covers only two vertices."
+        },
+        {
+          "id": "singletons",
+          "text": "Universe $V$, one candidate $\\{v\\}$ for each $v\\in V$, budget $k$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This requires one candidate per vertex. A vertex in a dominating set can also cover its neighbors."
+        },
+        {
+          "id": "closed-complements",
+          "text": "Universe $V$, one candidate $V\\setminus N[v]$ for each $v\\in V$, budget $k$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Each complement contains precisely the vertices the corresponding choice fails to dominate. On a nonempty complete graph every complement is empty, though one vertex dominates."
+        },
+        {
+          "id": "smaller-budget",
+          "text": "Universe $V$, one candidate $N[v]$ for each $v\\in V$, budget $k-1$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The reduction uses one set for each chosen vertex, with no discount. A nonempty edgeless graph with $k=|V|$ needs all $k$ choices."
+        },
+        {
+          "id": "radius-two",
+          "text": "Universe $V$, one candidate of vertices within distance two of each $v\\in V$, budget $k$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "On a four-vertex path, an interior vertex reaches the whole graph within two steps. No single vertex dominates the path within one step."
+        },
+        {
+          "id": "pairwise-unions",
+          "text": "Universe $V$, one candidate $N[u]\\cup N[v]$ for each pair of distinct vertices $u,v\\in V$, budget $k$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "One candidate can encode two choices. With two isolated vertices and $k=1$, the union covers both vertices but a single vertex cannot dominate both."
+        },
+        {
+          "id": "maximum-degree-only",
+          "text": "Universe $V$, one candidate $N[v]$ for each maximum-degree vertex $v\\in V$, budget $k$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "A graph with one edge and one isolated vertex has a dominating set of size two. The candidates from the two maximum-degree vertices both miss the isolated vertex."
+        },
+        {
+          "id": "universe-size-budget",
+          "text": "Universe $V$, one candidate $N[v]$ for each $v\\in V$, budget $|V|$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Choosing all these candidates always covers $V$. A graph with two isolated vertices and $k=1$ has no dominating set within the source budget."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Raman and Saurabh — Parameterized Complexity of Neighborhood Problems in Graphs with no Small Cycles, §3",
+          "url": "https://www.imsc.res.in/~vraman/pub/dsswat.pdf"
+        },
+        {
+          "title": "Cygan et al., Parameterized Algorithms, Theorem 13.10: From Dominating Set to Set Cover",
+          "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf#page=447"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-25-dominating-set-w2"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-27-weighted-monotone-cnf-w2",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prompt": "Let $F$ be a CNF formula whose clauses contain only positive variables from its variable set $X$, with no bound on clause width. Given an integer $0\\le k\\le |X|$, Weighted Monotone CNF-SAT asks whether $F$ is satisfied by setting exactly $k$ variables true. Which selection condition is equivalent?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "At most $k$ variables from $X$ can be chosen so that every clause contains a chosen variable.",
+          "correct": true,
+          "explanation": "The true variables form a hitting set for the clause-variable sets. A smaller hitting set can be padded to size $k$ because $X$ contains enough variables and making extra variables true preserves every satisfied clause. The unrestricted-width problem is W[2]-complete."
+        },
+        {
+          "id": "all-variables",
+          "text": "At most $k$ variables from $X$ can be chosen so that every clause has all its variables chosen.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "One true literal satisfies a disjunction. For a single clause with two distinct variables, choosing either one suffices with $k=1$."
+        },
+        {
+          "id": "one-clause",
+          "text": "At most $k$ variables from $X$ can be chosen so that some clause contains a chosen variable.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "A conjunction requires every clause to be satisfied. Two unit clauses on distinct variables need two choices, even though one choice hits a clause."
+        },
+        {
+          "id": "cover-variables-with-clauses",
+          "text": "At most $k$ clauses can be chosen so that every variable in $X$ occurs in a chosen clause.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "This chooses clauses and covers variables. In $(a\\lor b)\\land(a\\lor c)$ with distinct variables $a,b,c$, choosing $a$ satisfies both clauses, but neither clause contains every variable."
+        },
+        {
+          "id": "exactly-one-per-clause",
+          "text": "Exactly $k$ variables from $X$ can be chosen so that each clause contains exactly one chosen variable.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "A clause may contain several true variables. A single two-variable clause is satisfied by setting both true for $k=2$."
+        },
+        {
+          "id": "false-weight",
+          "text": "Exactly $k$ variables from $X$ can be set false and the rest set true to satisfy $F$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The weight counts true variables. A formula consisting of one positive unit clause is a yes-instance at $k=1$ by setting its only variable true."
+        },
+        {
+          "id": "one-variable-hits-all",
+          "text": "Exactly $k$ variables from $X$ can be chosen so that each chosen variable occurs in every clause.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Different chosen variables can satisfy different clauses. Two distinct positive unit clauses can be satisfied together by two choices, though neither variable occurs in both."
+        },
+        {
+          "id": "minimal-hitting-set",
+          "text": "Exactly $k$ variables from $X$ can be chosen to hit every clause and every proper subset fails to hit every clause.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The weight is exact, but the true variables need not form a minimal hitting set. A two-variable clause can accept two true variables even though each singleton already hits it."
+        },
+        {
+          "id": "width-threshold",
+          "text": "Every clause contains at least $k$ distinct variables.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "This condition deals with the size of each clause and misses the shared budget. At $k=1$, two distinct positive unit clauses meet the width threshold but need two choices."
+        },
+        {
+          "id": "local-budget",
+          "text": "At most $k$ variables can be chosen separately from each clause to hit that clause.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The budget applies to one shared set of true variables. Separate choices of one variable from each of two distinct unit clauses can exceed a global budget of one."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kanj and Xia — What Makes Normalized Weighted Satisfiability Tractable",
+          "url": "https://arxiv.org/abs/1112.1040"
+        },
+        {
+          "title": "Cygan et al., Parameterized Algorithms, Theorems 13.19 and 13.21: Weighted monotone CNF and Hitting Set",
+          "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf#page=454"
+        }
+      ],
+      "prerequisites": [
+        "complexity-classes-26-set-cover-w2"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-28-w-hierarchy-inclusions",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prerequisites": [
+        "complexity-classes-23-w-hierarchy-definition",
+        "complexity-classes-11-xp-definition"
+      ],
+      "prompt": "Fix a positive integer $t$. What explains both $\\mathrm{W}[t]\\subseteq\\mathrm{W}[t+1]$ and $\\mathrm{W}[t]\\subseteq\\mathrm{XP}$ for the weighted circuit definition of the W-hierarchy?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "A larger weft bound allows all the old target circuits. Enumerating all assignments of the target weight gives an XP algorithm.",
+          "correct": true,
+          "explanation": "The same reduction works with the relaxed weft bound. If a target circuit has $m$ inputs and target weight $k\\le m$, test the $\\binom{m}{k}$ choices in time polynomial for each fixed $k$. An FPT reduction bounds both the output length and the target weight sufficiently to preserve this XP bound."
+        },
+        {
+          "id": "larger-index-smaller-bound",
+          "text": "The next level has a tighter gate bound. The algorithm for the tighter bound applies to every circuit in the old target.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The weft allowance grows from $t$ to $t+1$. The original target circuits already meet the new allowance."
+        },
+        {
+          "id": "constant-depth-enumeration",
+          "text": "Increasing the weft bound keeps the depth fixed. Constant depth makes the total number of assignments polynomial.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "One assignment can be evaluated in time polynomial in the circuit description. Even a single OR gate can have arbitrarily many inputs, so constant depth leaves the number of assignments unbounded."
+        },
+        {
+          "id": "fixed-exponent-from-weight",
+          "text": "Larger weft keeps the reduction valid. Trying all assignments of the requested weight gives a single polynomial degree independent of the weight.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "With $m$ inputs and a fixed weight $k$, $\\binom{m}{k}$ can grow as a polynomial of degree $k$ in $m$. That degree varies as $k$ varies."
+        },
+        {
+          "id": "pairwise-reduction-instance",
+          "text": "A larger weft bound allows all the old target circuits. For the XP containment, each input may use its own polynomial degree.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "An XP bound permits the degree to depend on the parameter alone. Fixing the parameter must bound it for all input lengths."
+        },
+        {
+          "id": "enumerate-depth",
+          "text": "The next level allows deeper circuits of the same weft. Enumerating assignments with weight at most the depth decides the target.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The index bounds weft, while the depth bound already comes from a separate constant. The required weight can exceed the depth."
+        },
+        {
+          "id": "polynomial-verification",
+          "text": "A larger weft bound allows all the old target circuits. Polynomial-time verification of one assignment is sufficient to place the target in XP.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Verification alone gives no deterministic search bound. Enumerating the input subsets of the prescribed size supplies the XP bound."
+        },
+        {
+          "id": "lose-parameter-bound",
+          "text": "The same circuits qualify at the next level. To transfer an XP bound through a reduction, FPT running time alone suffices even if the output weight can grow with input length.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "An XP algorithm for the target may have a larger exponent on each larger weight. The reduction must bound the output weight as a function of the source parameter."
+        },
+        {
+          "id": "reduce-to-any-circuit",
+          "text": "The same circuits qualify at the next level. Since exact-weight satisfiability is in XP for unrestricted circuits, every XP problem belongs to each W level.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "An algorithm for the circuit problem gives an upper bound on the problems that reduce to it. Showing all of XP reduces to a restricted circuit problem would need a separate hardness result."
+        },
+        {
+          "id": "large-gate-branching",
+          "text": "The next level increases the allowed number of large gates per path. Enumerating their truth values gives an XP bound because the circuit has at most that many large gates in total.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The weft bound applies to each path separately. Large gates on parallel paths can occur in unbounded numbers."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cygan et al., Parameterized Algorithms, §13.1 and §13.3: Parameterized reductions and the W-hierarchy",
+          "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+        },
+        {
+          "title": "Stephan Kreutzer, Algorithmic Meta-Theorems, §2.4: Parameterized Complexity",
+          "url": "https://www.cs.ox.ac.uk/stephan.kreutzer/Publications/amt-survey.pdf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-29-w2-fpt-collapse",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prerequisites": [
+        "complexity-classes-25-dominating-set-w2",
+        "complexity-classes-21-fpt-xp-strictness"
+      ],
+      "prompt": "Dominating Set on finite simple undirected graphs asks for a set of at most $k$ vertices such that every vertex belongs to the set or has a neighbor in it. The parameter $k$ is a nonnegative integer. Suppose it has an FPT algorithm. What follows from its $\\mathrm{W}[2]$-completeness under FPT many-one reductions and the established class containments?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "$\\mathrm{FPT}=\\mathrm{W}[1]=\\mathrm{W}[2]$ and $\\mathrm{W}[2]\\subsetneq\\mathrm{XP}$.",
+          "correct": true,
+          "explanation": "Compose each $\\mathrm{W}[2]$ problem's reduction with the algorithm for Dominating Set. That gives $\\mathrm{W}[2]\\subseteq\\mathrm{FPT}$. Since $\\mathrm{W}[1]$ lies between them it becomes equal as well, and the unconditional separation $\\mathrm{FPT}\\subsetneq\\mathrm{XP}$ still applies."
+        },
+        {
+          "id": "xp-equals-fpt",
+          "text": "$\\mathrm{FPT}=\\mathrm{W}[1]=\\mathrm{W}[2]=\\mathrm{XP}$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The algorithm collapses $\\mathrm{W}[2]$ to $\\mathrm{FPT}$. Time hierarchy diagonalization separates $\\mathrm{XP}$ from $\\mathrm{FPT}$ unconditionally."
+        },
+        {
+          "id": "w1-below-fpt",
+          "text": "$\\mathrm{W}[1]\\subsetneq\\mathrm{FPT}=\\mathrm{W}[2]$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The standard chain starts with $\\mathrm{FPT}\\subseteq\\mathrm{W}[1]$. Once $\\mathrm{W}[2]=\\mathrm{FPT}$, the intermediate class must equal both."
+        },
+        {
+          "id": "w2-stays-above",
+          "text": "$\\mathrm{FPT}=\\mathrm{W}[1]\\subsetneq\\mathrm{W}[2]$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Every problem in $\\mathrm{W}[2]$ reduces to Dominating Set. Composing with an FPT algorithm puts all of $\\mathrm{W}[2]$ in $\\mathrm{FPT}$."
+        },
+        {
+          "id": "completeness-lost",
+          "text": "Dominating Set ceases to be $\\mathrm{W}[2]$-complete.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The same membership proof and reductions still hold. The faster algorithm makes every problem in the class fixed-parameter tractable."
+        },
+        {
+          "id": "needs-polynomial-time",
+          "text": "$\\mathrm{W}[2]=\\mathrm{FPT}$ requires the algorithm for Dominating Set to be polynomial in the whole input length.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "The composition needs a fixed exponent on input length and allows a computable factor depending on the parameter. An FPT algorithm already has that form."
+        },
+        {
+          "id": "strict-despite-equal",
+          "text": "The algorithm would make $\\mathrm{W}[1]=\\mathrm{W}[2]$ while preserving $\\mathrm{FPT}\\subsetneq\\mathrm{W}[1]$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "With an FPT algorithm for the complete problem, $\\mathrm{W}[2]\\subseteq\\mathrm{FPT}$. Its subclass $\\mathrm{W}[1]$ then also lies in $\\mathrm{FPT}$."
+        },
+        {
+          "id": "equal-parameters-required",
+          "text": "The composition would yield FPT algorithms only for reductions that keep the parameter exactly equal to $k$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Each reduction's output parameter can change. A computable bound in terms of its source parameter suffices because the algorithm's parameter-dependent factor can be bounded over that finite range."
+        },
+        {
+          "id": "membership-only",
+          "text": "The conclusion would be the same if Dominating Set were only known to belong to $\\mathrm{W}[2]$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Membership alone need not give incoming reductions from every $\\mathrm{W}[2]$ problem. It is the hardness part of completeness that gives them."
+        },
+        {
+          "id": "entire-w-hierarchy",
+          "text": "The class containments force every finite level $\\mathrm{W}[t]$, for every integer $t\\ge1$, to equal $\\mathrm{FPT}$.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "For $t>2$, containment gives $\\mathrm{W}[2]\\subseteq\\mathrm{W}[t]$. The equality at level two alone supplies no reverse containment from these inclusions."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cygan et al., Parameterized Algorithms, Theorems 13.2 and 13.21: FPT reductions and Dominating Set completeness",
+          "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+        },
+        {
+          "title": "Stephan Kreutzer, Algorithmic Meta-Theorems, §2.4: Parameterized Complexity",
+          "url": "https://www.cs.ox.ac.uk/stephan.kreutzer/Publications/amt-survey.pdf"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "id": "complexity-classes-30-w-levels-reduction-direction",
+      "topic": "complexity",
+      "revision": 1,
+      "status": "active",
+      "prerequisites": [
+        "complexity-classes-25-dominating-set-w2",
+        "complexity-classes-15-w1-completeness"
+      ],
+      "prompt": "For finite simple undirected graphs and nonnegative integer $k$, Clique asks for $k$ pairwise adjacent vertices and Dominating Set asks for a set of at most $k$ vertices such that each vertex belongs to the set or has a neighbor in it. Both use parameter $k$. Which statement about FPT many-one reductions between them follows from their respective $\\mathrm{W}[1]$- and $\\mathrm{W}[2]$-completeness?",
+      "answers": [
+        {
+          "id": "correct",
+          "text": "Clique reduces to Dominating Set. Dominating Set reduces to Clique exactly if $\\mathrm{W}[1]=\\mathrm{W}[2]$.",
+          "correct": true,
+          "explanation": "Clique belongs to $\\mathrm{W}[2]$ by inclusion, so $\\mathrm{W}[2]$-hardness gives the forward reduction. A reverse reduction would put Dominating Set in $\\mathrm{W}[1]$, making every $\\mathrm{W}[2]$ problem a member of $\\mathrm{W}[1]$. If the levels are equal, Clique's hardness gives that reverse reduction."
+        },
+        {
+          "id": "both-unconditional",
+          "text": "Both reductions follow unconditionally because $\\mathrm{W}[1]\\subseteq\\mathrm{W}[2]$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The inclusion puts Clique in $\\mathrm{W}[2]$. It supplies no membership of Dominating Set in $\\mathrm{W}[1]$."
+        },
+        {
+          "id": "reverse-unconditional",
+          "text": "Dominating Set reduces to Clique. Clique reduces to Dominating Set exactly if $\\mathrm{W}[1]=\\mathrm{W}[2]$.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "The known containment supports reducing Clique to the complete problem for the larger class. The reverse reduction would put the larger class inside the smaller one."
+        },
+        {
+          "id": "impossible-forward",
+          "text": "Clique cannot reduce to Dominating Set because the problems are complete for different levels.",
+          "correct": false,
+          "difficulty": 1,
+          "explanation": "Clique lies in $\\mathrm{W}[2]$. Completeness of Dominating Set gives incoming reductions from all problems in that class."
+        },
+        {
+          "id": "np-hardness",
+          "text": "Both reductions follow from classical NP-completeness, even when a reduction allows the target parameter to grow with the full input length.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Classical reductions need no bound on the target parameter. FPT reductions require a computable bound depending only on the source parameter."
+        },
+        {
+          "id": "reverse-without-hardness",
+          "text": "To obtain Dominating Set's reduction to Clique from equality of the levels, Clique's membership in $\\mathrm{W}[1]$ alone suffices.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "Membership of the target supplies no incoming reductions. Clique must be $\\mathrm{W}[1]$-hard for its classification to guarantee such a reduction."
+        },
+        {
+          "id": "reverse-proves-strictness",
+          "text": "A reduction from Dominating Set to Clique would prove $\\mathrm{W}[1]\\subsetneq\\mathrm{W}[2]$.",
+          "correct": false,
+          "difficulty": 2,
+          "explanation": "It would put the $\\mathrm{W}[2]$-complete problem in $\\mathrm{W}[1]$. Composing reductions would prove the two levels equal."
+        },
+        {
+          "id": "xp-implies-reductions",
+          "text": "Since both problems have XP algorithms, they reduce to each other in FPT time by deciding each input and returning a fixed instance.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "That construction would need a source decider with FPT running time. XP permits the polynomial degree to grow with the parameter."
+        },
+        {
+          "id": "needs-equal-budget",
+          "text": "An FPT reduction in either direction would follow only if it preserves the budget $k$ exactly.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "The target budget may change under an FPT reduction. A computable bound in terms of the source budget suffices."
+        },
+        {
+          "id": "forward-proves-w2-hardness",
+          "text": "The forward reduction proves Clique is $\\mathrm{W}[2]$-hard because its target is $\\mathrm{W}[2]$-complete.",
+          "correct": false,
+          "difficulty": 3,
+          "explanation": "Hardness transfers from the source to the target of a reduction. This reduction supplies no way to map arbitrary problems from the larger class to Clique."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cygan et al., Parameterized Algorithms, §13.3 and Fig. 13.4: Completeness and reductions between W levels",
+          "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+        },
         {
           "title": "Stephan Kreutzer, Algorithmic Meta-Theorems, §2.4: Parameterized Complexity",
           "url": "https://www.cs.ox.ac.uk/stephan.kreutzer/Publications/amt-survey.pdf"

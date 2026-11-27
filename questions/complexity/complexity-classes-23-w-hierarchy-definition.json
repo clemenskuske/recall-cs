@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-23-w-hierarchy-definition",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $S_{s,d}$ ask if a single-output AND/OR/NOT circuit accepts with exactly $k$ true inputs, with nonnegative integer $k$ as parameter. For integers $s\\ge0$ and $d\\ge1$, the target bounds weft by $s$ and depth by $d$. Weft and depth maximize, respectively, the counts of gates with fan-in greater than two and of all gates on an input-to-output path. For a fixed integer $t\\ge1$ and parameterized problem $Q$, which rule defines $Q\\in\\mathrm{W}[t]$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "For some fixed $d\\ge 1$, $Q$ admits an FPT many-one reduction to $S_{t,d}$.",
+      "correct": true,
+      "explanation": "One depth bound works for every output of the reduction. The bound can depend on $Q$ and the reduction. The target parameter is the demanded assignment weight."
+    },
+    {
+      "id": "reverse-direction",
+      "text": "For some fixed $d\\ge 1$, $S_{t,d}$ admits an FPT many-one reduction to $Q$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This transfers algorithms for $Q$ back to $S_{t,d}$. To show membership, the reduction needs to send instances of $Q$ to the weighted satisfiability problem."
+    },
+    {
+      "id": "polytime-only",
+      "text": "For some fixed $d\\ge 1$, $Q$ admits a polynomial-time many-one reduction to $S_{t,d}$ without requiring a bound on the target parameter in terms of the source parameter.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "A classical reduction can let the demanded assignment weight grow with the source input length even when the source parameter stays fixed."
+    },
+    {
+      "id": "index-is-parameter",
+      "text": "For some fixed $d\\ge1$, $Q$ admits an FPT many-one reduction to $S_{t,d}$, and $t$ must equal the source parameter on all instances.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The level $t$ is fixed for the class. The source parameter can vary across instances, and the reduction can map it to a different target weight."
+    },
+    {
+      "id": "parameter-depth",
+      "text": "$Q$ admits an FPT many-one reduction to weighted circuit satisfiability with weft at most $t$ and a depth bound that may grow with the source parameter.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A parameter-dependent depth bound can be unbounded over the whole problem. The definition requires a single constant bound over all parameter values."
+    },
+    {
+      "id": "unrestricted-circuits",
+      "text": "$Q$ admits an FPT many-one reduction to weighted circuit satisfiability with no depth or weft bound.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Unrestricted weighted circuit satisfiability is the target in the definition of $\\mathrm{W[P]}$. The numbered levels specify bounded depth and a particular weft bound."
+    },
+    {
+      "id": "all-depths",
+      "text": "For each fixed $d\\ge 1$, $Q$ admits an FPT many-one reduction to $S_{t,d}$.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "This would require a reduction even for $d=1$. The definition permits a reduction that uses one larger depth bound throughout."
+    },
+    {
+      "id": "mutual-reductions",
+      "text": "For some fixed $d\\ge 1$, $Q$ and $S_{t,d}$ reduce to one another by FPT many-one reductions.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Membership needs the reduction out of $Q$. For example, a problem with only yes-instances belongs to the class, though $S_{t,d}$ also has no-instances."
+    },
+    {
+      "id": "each-slice",
+      "text": "For some fixed $d\\ge 1$, each slice of $Q$ at a fixed source-parameter value admits its own polynomial-time reduction to $S_{t,d}$ ignoring the target parameter.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "Separate slice reductions give neither one uniform procedure nor a computable bound on the demanded assignment weight in terms of the source parameter."
+    },
+    {
+      "id": "reduction-time-xp",
+      "text": "For some fixed $d\\ge1$, $Q$ admits a many-one reduction to $S_{t,d}$ with parameter-bounded output weight and an input-length exponent that may grow with the source parameter.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "With a growing exponent, the time bound can be of XP form. FPT reductions require an exponent fixed across parameter values."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cornell CS 6810 — A Brief Introduction to Parameterized Complexity, §4",
+      "url": "https://www.cs.cornell.edu/courses/cs6810/2023fa/Parameterized.pdf#page=8"
+    },
+    {
+      "title": "Downey and Fellows — Fixed-Parameter Tractability and Completeness I, §3",
+      "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/1.pdf#page=10"
+    },
+    {
+      "title": "De Haan and Szeider — A Compendium of Parameterized Problems at Higher Levels of the Polynomial Hierarchy, §2.2",
+      "url": "https://www.mdpi.com/1999-4893/12/9/188"
+    }
+  ],
+  "prerequisites": [
+    "complexity-classes-22-circuit-weft"
+  ]
+}

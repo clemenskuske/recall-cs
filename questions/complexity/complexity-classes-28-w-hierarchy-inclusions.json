@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-28-w-hierarchy-inclusions",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prerequisites": [
+    "complexity-classes-23-w-hierarchy-definition",
+    "complexity-classes-11-xp-definition"
+  ],
+  "prompt": "Fix a positive integer $t$. What explains both $\\mathrm{W}[t]\\subseteq\\mathrm{W}[t+1]$ and $\\mathrm{W}[t]\\subseteq\\mathrm{XP}$ for the weighted circuit definition of the W-hierarchy?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "A larger weft bound allows all the old target circuits. Enumerating all assignments of the target weight gives an XP algorithm.",
+      "correct": true,
+      "explanation": "The same reduction works with the relaxed weft bound. If a target circuit has $m$ inputs and target weight $k\\le m$, test the $\\binom{m}{k}$ choices in time polynomial for each fixed $k$. An FPT reduction bounds both the output length and the target weight sufficiently to preserve this XP bound."
+    },
+    {
+      "id": "larger-index-smaller-bound",
+      "text": "The next level has a tighter gate bound. The algorithm for the tighter bound applies to every circuit in the old target.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "The weft allowance grows from $t$ to $t+1$. The original target circuits already meet the new allowance."
+    },
+    {
+      "id": "constant-depth-enumeration",
+      "text": "Increasing the weft bound keeps the depth fixed. Constant depth makes the total number of assignments polynomial.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "One assignment can be evaluated in time polynomial in the circuit description. Even a single OR gate can have arbitrarily many inputs, so constant depth leaves the number of assignments unbounded."
+    },
+    {
+      "id": "fixed-exponent-from-weight",
+      "text": "Larger weft keeps the reduction valid. Trying all assignments of the requested weight gives a single polynomial degree independent of the weight.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "With $m$ inputs and a fixed weight $k$, $\\binom{m}{k}$ can grow as a polynomial of degree $k$ in $m$. That degree varies as $k$ varies."
+    },
+    {
+      "id": "pairwise-reduction-instance",
+      "text": "A larger weft bound allows all the old target circuits. For the XP containment, each input may use its own polynomial degree.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "An XP bound permits the degree to depend on the parameter alone. Fixing the parameter must bound it for all input lengths."
+    },
+    {
+      "id": "enumerate-depth",
+      "text": "The next level allows deeper circuits of the same weft. Enumerating assignments with weight at most the depth decides the target.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The index bounds weft, while the depth bound already comes from a separate constant. The required weight can exceed the depth."
+    },
+    {
+      "id": "polynomial-verification",
+      "text": "A larger weft bound allows all the old target circuits. Polynomial-time verification of one assignment is sufficient to place the target in XP.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Verification alone gives no deterministic search bound. Enumerating the input subsets of the prescribed size supplies the XP bound."
+    },
+    {
+      "id": "lose-parameter-bound",
+      "text": "The same circuits qualify at the next level. To transfer an XP bound through a reduction, FPT running time alone suffices even if the output weight can grow with input length.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "An XP algorithm for the target may have a larger exponent on each larger weight. The reduction must bound the output weight as a function of the source parameter."
+    },
+    {
+      "id": "reduce-to-any-circuit",
+      "text": "The same circuits qualify at the next level. Since exact-weight satisfiability is in XP for unrestricted circuits, every XP problem belongs to each W level.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "An algorithm for the circuit problem gives an upper bound on the problems that reduce to it. Showing all of XP reduces to a restricted circuit problem would need a separate hardness result."
+    },
+    {
+      "id": "large-gate-branching",
+      "text": "The next level increases the allowed number of large gates per path. Enumerating their truth values gives an XP bound because the circuit has at most that many large gates in total.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "The weft bound applies to each path separately. Large gates on parallel paths can occur in unbounded numbers."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cygan et al., Parameterized Algorithms, §13.1 and §13.3: Parameterized reductions and the W-hierarchy",
+      "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf"
+    },
+    {
+      "title": "Stephan Kreutzer, Algorithmic Meta-Theorems, §2.4: Parameterized Complexity",
+      "url": "https://www.cs.ox.ac.uk/stephan.kreutzer/Publications/amt-survey.pdf"
+    }
+  ]
+}

@@ -16,13 +16,13 @@ Relations is a second, selectable topic with 30 questions: reflexivity, irreflex
 
 Logic adds 14 questions on commutativity, associativity, distributivity, idempotence, absorption, neutral versus absorbing elements, De Morgan’s laws, implication’s failure of commutativity, and Boolean duality. The five central laws have both name-to-law and law-to-name cards. Logic keeps the existing `logic-basics` topic ID; all 14 original logic starter cards remain retired. Select Logic in Topics to include the new cards. See [the logic audit](docs/logic-laws-audit.md).
 
-Complexity classes adds 21 questions on P, NP, coNP, PSPACE, EXP, FPT, XP, and W[1]. The cards cover definitions, reductions, class containments, and how the choice of parameter affects problems such as Clique and Coloring. Select Complexity classes in Topics to practice them. There are 93 active questions across the four topics.
+Complexity classes has 30 questions on P, NP, coNP, PSPACE, EXP, FPT, XP, and the W-hierarchy. The cards cover definitions, reductions, and class containments. The W[2] cards use Dominating Set, Set Cover, and weighted monotone CNF satisfiability to connect completeness to the hierarchy. Select Complexity classes in Topics to practice them. There are 102 active questions across the four topics.
 
 Start a short daily session, choose one of four shuffled answers, and read the explanation. A correct answer gets a small celebration; an incorrect answer explains both the misconception and the right idea. If you guessed correctly, mark “I guessed” to revisit sooner.
 
 Questions are randomized too: due reviews are shuffled, and new questions are sampled from the full unseen pool within each selected topic. New questions rotate across topics, with due reviews first and the daily new-question limit respected.
 
-Harder questions unlock after each prerequisite has been answered correctly twice, excluding guesses. Answers need not be consecutive or on different days. Existing history counts, and questions already started stay in your review schedule. Topics shows how many questions are unlocked and how many come later. The current curriculum has 25 entry questions and 68 questions that unlock as you learn. See [question progression](docs/question-progression.md).
+Harder questions unlock after each prerequisite has been answered correctly twice, excluding guesses. Answers need not be consecutive or on different days. Existing history counts, and questions already started stay in your review schedule. Topics shows how many questions are unlocked and how many come later. The current curriculum has 27 entry questions and 75 questions that unlock as you learn. See [question progression](docs/question-progression.md).
 
 Settings control daily minutes, new questions per day, desired retention, distractor difficulty, and celebrations. FSRS-6 handles spaced review; progress and settings stay on the device. See [learning design and evidence](docs/learning-design.md) for the exact mapping and limitations. Export periodic backups; there is no automatic cross-device progress sync.
 

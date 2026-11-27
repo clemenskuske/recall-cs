@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-22-circuit-weft",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Let $C$ be a Boolean circuit of AND, OR, and NOT gates with a single output and at least one directed path from a variable input to it. Call an AND or OR gate large if it has more than two incoming wires. Which statistic is the weft of $C$?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "The maximum number of large gates on a directed input-to-output path.",
+      "correct": true,
+      "explanation": "Both large AND gates and large OR gates count along the same path. For parallel branches, evaluate the count on each path separately before taking the maximum."
+    },
+    {
+      "id": "depth",
+      "text": "The maximum number of logic gates on a directed input-to-output path.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "This measures depth. Binary AND and OR gates and unary NOT gates contribute to depth, while the weft counts only large gates."
+    },
+    {
+      "id": "total-large",
+      "text": "The total number of large gates in $C$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Parallel branches can each contain a large gate while every input-to-output path meets at most one."
+    },
+    {
+      "id": "highest-fan-in",
+      "text": "The maximum number of incoming wires at a gate on any input-to-output path, or zero if there is no gate on such a path.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "A single AND gate with a thousand incoming wires contributes one to the weft."
+    },
+    {
+      "id": "fan-out",
+      "text": "The maximum number of gates with more than two outgoing wires on a directed input-to-output path.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Outgoing wires measure fan-out. For example, a binary AND gate driving ten gates still counts as small."
+    },
+    {
+      "id": "minimum-path-count",
+      "text": "The minimum number of large gates on a directed input-to-output path.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A path of small gates can coexist with another that passes through several large gates. The latter can determine the weft."
+    },
+    {
+      "id": "consecutive-large",
+      "text": "The maximum length of a consecutive run of large gates on a directed input-to-output path.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Two large gates on a path still both count if a unary NOT gate lies between them."
+    },
+    {
+      "id": "separate-gate-types",
+      "text": "The larger of the maximum counts of large AND gates and large OR gates, each taken over directed input-to-output paths.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A path with one large AND gate and one large OR gate contributes two, even if neither type ever occurs twice on a path."
+    },
+    {
+      "id": "longest-path-only",
+      "text": "The maximum count of large gates among the directed input-to-output paths of greatest depth.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A shorter branch can contain more large gates than a longer branch made mostly of small gates."
+    },
+    {
+      "id": "reachable-from-input",
+      "text": "The largest number of large gates reachable from one variable input that can also reach the output.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "One variable input can feed several large gates on parallel branches. A directed path can follow only one of those branches."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Downey and Fellows — Fixed-Parameter Tractability and Completeness I, §3",
+      "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/1.pdf#page=10"
+    },
+    {
+      "title": "Cornell CS 6810 — A Brief Introduction to Parameterized Complexity, §4",
+      "url": "https://www.cs.cornell.edu/courses/cs6810/2023fa/Parameterized.pdf#page=8"
+    }
+  ]
+}

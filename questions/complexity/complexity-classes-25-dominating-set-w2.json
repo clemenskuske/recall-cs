@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "complexity-classes-25-dominating-set-w2",
+  "topic": "complexity",
+  "revision": 1,
+  "status": "active",
+  "prompt": "Dominating Set takes a finite simple undirected graph and a positive integer parameter $k$. It asks for at most $k$ vertices such that every vertex is chosen or adjacent to a chosen vertex. Which statement about its standard parameterized classification is established?",
+  "answers": [
+    {
+      "id": "correct",
+      "text": "It is $\\mathrm{W[2]}$-complete under FPT many-one reductions.",
+      "correct": true,
+      "explanation": "Introduce a variable per vertex and a clause for each vertex and its neighbors. This gives membership via weighted monotone CNF. Accept when $k$ exceeds the vertex count. Otherwise pad any smaller dominating set to $k$ choices. The hardness theorem gives reductions from all $\\mathrm{W}[2]$ problems."
+    },
+    {
+      "id": "enumeration-fpt",
+      "text": "It is in $\\mathrm{FPT}$ by enumerating all subsets of size at most $k$.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Subset enumeration has a polynomial whose exponent grows with $k$. It supplies an XP bound for the decision problem."
+    },
+    {
+      "id": "slice-completeness",
+      "text": "Its polynomial-time fixed-$k$ slices establish $\\mathrm{XP}$-completeness.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Completeness requires hardness in addition to membership. The brute-force XP algorithm supplies an upper bound."
+    },
+    {
+      "id": "vertex-cover-branching",
+      "text": "It is in $\\mathrm{FPT}$ by requiring a chosen endpoint of each edge and branching on its two endpoints.",
+      "correct": false,
+      "difficulty": 1,
+      "explanation": "Consider a triangle with a leaf attached to one triangle vertex. That vertex alone dominates the graph, and the opposite triangle edge has neither endpoint in this unique one-vertex solution."
+    },
+    {
+      "id": "only-membership",
+      "text": "It is in $\\mathrm{W[2]}$, and its $\\mathrm{W[2]}$-hardness is open.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "Dominating Set is a standard complete problem for W[2]. Hardness as well as membership has been proved."
+    },
+    {
+      "id": "only-hardness",
+      "text": "It is $\\mathrm{W[2]}$-hard, and its membership in $\\mathrm{W[2]}$ is open.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "A weighted monotone CNF can require that each vertex or one of its neighbors be chosen. That reduction supplies membership in W[2]."
+    },
+    {
+      "id": "classical-only",
+      "text": "Its only established hardness classification is classical NP-completeness.",
+      "correct": false,
+      "difficulty": 2,
+      "explanation": "The W[2]-hardness theorem uses FPT reductions, which control the output parameter. It gives a separate parameterized classification."
+    },
+    {
+      "id": "wrong-reduction-direction",
+      "text": "Its reduction to weighted monotone CNF establishes $\\mathrm{W[2]}$-hardness by itself.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A reduction to a complete problem establishes membership. Hardness needs reductions in the direction toward Dominating Set."
+    },
+    {
+      "id": "known-separation",
+      "text": "Its $\\mathrm{W[2]}$-completeness proves that it lies outside $\\mathrm{W[1]}$.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "If Dominating Set were in W[1], the completeness reductions would yield W[2] = W[1]. Whether these classes are equal is open."
+    },
+    {
+      "id": "clique-source",
+      "text": "A reduction from $k$-Clique to Dominating Set establishes $\\mathrm{W[1]}$-completeness.",
+      "correct": false,
+      "difficulty": 3,
+      "explanation": "A reduction from $k$-Clique supplies W[1]-hardness. A separate membership proof would be needed for W[1]-completeness."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cai, Chen, Downey and Fellows — Advice Classes of Parameterized Tractability, §1",
+      "url": "https://homepages.ecs.vuw.ac.nz/~downey/publications/advice.pdf"
+    },
+    {
+      "title": "Cygan et al., Parameterized Algorithms, Proposition 13.20 and Theorem 13.21",
+      "url": "https://parameterized-algorithms.mimuw.edu.pl/parameterized-algorithms.pdf#page=454"
+    }
+  ]
+}
